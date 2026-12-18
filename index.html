@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steel Horizon 2</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23ff9a52"/%3E%3Cstop offset="1" stop-color="%23d4541a"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x="2" y="2" width="60" height="60" rx="12" fill="%230d131a" stroke="%23ff7a2f" stroke-width="3"/%3E%3Cpath d="M6 44 L58 44" stroke="%23ff7a2f" stroke-width="2" opacity=".55"/%3E%3Cg fill="url%28%23g%29"%3E%3Cpath d="M23 23 h15 l4 7 h-23 z"/%3E%3Crect x="38" y="24.5" width="19" height="3" rx="1"/%3E%3Cpath d="M11 31 h42 l-4 6 h-34 z"/%3E%3Crect x="13" y="38" width="38" height="8" rx="4"/%3E%3C/g%3E%3Cg fill="%230d131a"%3E%3Ccircle cx="18" cy="42" r="2.2"/%3E%3Ccircle cx="25.5" cy="42" r="2.2"/%3E%3Ccircle cx="32" cy="42" r="2.2"/%3E%3Ccircle cx="38.5" cy="42" r="2.2"/%3E%3Ccircle cx="46" cy="42" r="2.2"/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{
   --ink:#e4edf3; --dim:rgba(214,228,238,.62); --faint:rgba(214,228,238,.18);
@@ -349,6 +350,32 @@ canvas#game{cursor:none}body.rspec canvas#game{cursor:grab}body.rspec.drag canva
 body.nolock canvas#game,body.gate canvas#game{cursor:crosshair}
 #embedNote{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:70vw;background:rgba(9,14,20,.9);border:1px solid var(--amber);padding:8px 14px;font-size:13px;color:#ffd2b4;z-index:3}
 .aimrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.aimrow .diff b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}.aimrow .diff span{display:block;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.25}
+
+/* ---------- (1.80) logo and menu redesign: the shield emblem (a tank on the horizon at sunset), a cleaner header, cards with an accent edge */
+.logo{display:flex;align-items:center;gap:18px;line-height:.9}
+.logo .emb{width:88px;height:88px;flex:0 0 auto;filter:drop-shadow(0 4px 16px rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(255,122,47,.25))}
+.logo .wm{display:flex;flex-direction:column}
+.logo .t1{font-size:52px;letter-spacing:.08em}
+.logo .t1 b{background:linear-gradient(180deg,#ffc07a 0%,#ff7a2f 55%,#d4541a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+.logo .t2{font-size:12px;letter-spacing:.58em;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,122,47,.5);color:rgba(232,240,246,.74)}
+#menu .top{padding:26px 48px 0;align-items:center}
+#menu .rpbox{background:linear-gradient(180deg,rgba(16,22,30,.8),rgba(9,13,18,.66));border:1px solid var(--line);border-top:2px solid var(--amber);padding:10px 20px 9px;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);backdrop-filter:blur(4px)}
+#menu .rpbox .v{font-size:28px;line-height:1}
+#menu .rpbox .l{font-size:10px;margin-top:4px}
+#menu .mode{border:1px solid rgba(180,210,232,.13);box-shadow:inset 0 3px 0 var(--accent,var(--amber))}
+#menu .modes .mode:hover{box-shadow:inset 0 3px 0 var(--accent,var(--amber)),0 0 0 1px var(--accent,var(--amber)),0 0 60px -10px var(--glow,rgba(255,122,47,.6))}
+#menu .mode::before{background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,0) 32%,rgba(4,7,10,.62) 62%,rgba(4,7,10,.96) 100%)}
+#menu .mode .content{padding:22px 26px 24px}
+#menu .mode .num{color:var(--accent,var(--amber));font-weight:800;font-size:12px}
+#menu .mode .corner{background:rgba(5,8,11,.55);padding:4px 9px;border-left:2px solid var(--accent,var(--amber));backdrop-filter:blur(3px)}
+#menu .mode.soon{filter:saturate(.7) brightness(.9)}#menu .modes:hover .mode.soon{filter:saturate(.5) brightness(.55)}#menu .modes .mode.soon:hover{filter:saturate(.85) brightness(1)}
+#menu .bottom{border-top:1px solid var(--line);background:linear-gradient(0deg,rgba(5,8,11,.88),rgba(5,8,11,0));padding-top:12px;padding-bottom:14px}
+#menu .bottom .btn{background:rgba(12,18,25,.82)}
+#menu .bottom .btn:hover{box-shadow:inset 3px 0 0 var(--amber)}
+.ld-title,#boot h1{white-space:nowrap}
+.ld-title::before,#boot h1::before{content:"";display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.4em;background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Cdefs%3E%3ClinearGradient id="a" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23ffb36b"/%3E%3Cstop offset="1" stop-color="%23d4541a"/%3E%3C/linearGradient%3E%3ClinearGradient id="b" x1="0" y1="0" x2="0" y2="1"%3E%3Cstop offset="0" stop-color="%23ffc07a"/%3E%3Cstop offset="1" stop-color="%23e2581c"/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d="M32 3 L58 13.5 V33 C58 47.5 46.5 56.5 32 61 C17.5 56.5 6 47.5 6 33 V13.5 Z" fill="%230d131a" stroke="url%28%23a%29" stroke-width="3" stroke-linejoin="round"/%3E%3Cpath d="M15 40 A17 17 0 0 1 49 40 Z" fill="url%28%23b%29"/%3E%3Cg fill="%230d131a"%3E%3Crect x="16" y="35.2" width="32" height="5.6" rx="2.6"/%3E%3Cpath d="M14 35.6 H50 L47 31 H18 Z"/%3E%3Cpath d="M24.5 31 H38 L36 26 H27 Z"/%3E%3Crect x="36" y="27.2" width="14" height="1.7" rx=".6"/%3E%3C/g%3E%3Crect x="10" y="40.6" width="44" height="2" fill="%23ff7a2f"/%3E%3Crect x="18" y="46" width="28" height="1.6" fill="%23ff7a2f" opacity=".5"/%3E%3Crect x="23" y="50.6" width="18" height="1.4" fill="%23ff7a2f" opacity=".3"/%3E%3C/svg%3E') center/contain no-repeat}
+.gm[data-k="inf"]{opacity:.55;cursor:not-allowed!important;position:relative}
+.gm[data-k="inf"] b::after{content:"SOON";margin-left:8px;font-size:9px;letter-spacing:.2em;padding:2px 5px;background:var(--amber);color:#160b05;vertical-align:2px}
 </style>
 </head>
 <body><div id="boot" style="position:fixed;inset:0;z-index:100;background:#06090d"><div class="bg"></div><div class="shade"></div><div class="box"><h1>STEEL <span>HORIZON</span> 2</h1><div class="st"><b id="bootSt">Loading</b><span id="bootPc">0%</span></div><div class="bar"><i id="bootBar"></i></div><div class="hint" id="bootHint"></div></div></div>
@@ -358,7 +385,7 @@ body.nolock canvas#game,body.gate canvas#game{cursor:crosshair}
 
 <div id="menu" class="screen">
   <div class="top">
-    <div class="logo"><div class="t1">STEEL <b>HORIZON</b><i>2</i></div><div class="t2">ARMOR IN THREE DIMENSIONS</div></div>
+    <div class="logo"><svg class="emb" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="lgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#d4541a"/></linearGradient><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc07a"/><stop offset="1" stop-color="#e2581c"/></linearGradient></defs><path d="M32 3 L58 13.5 V33 C58 47.5 46.5 56.5 32 61 C17.5 56.5 6 47.5 6 33 V13.5 Z" fill="#0d131a" stroke="url(#lgA)" stroke-width="3" stroke-linejoin="round"/><path d="M15 40 A17 17 0 0 1 49 40 Z" fill="url(#lgS)"/><g fill="#0d131a"><rect x="16" y="35.2" width="32" height="5.6" rx="2.6"/><path d="M14 35.6 H50 L47 31 H18 Z"/><path d="M24.5 31 H38 L36 26 H27 Z"/><rect x="36" y="27.2" width="14" height="1.7" rx=".6"/></g><rect x="10" y="40.6" width="44" height="2" fill="#ff7a2f"/><rect x="18" y="46" width="28" height="1.6" fill="#ff7a2f" opacity=".5"/><rect x="23" y="50.6" width="18" height="1.4" fill="#ff7a2f" opacity=".3"/></svg><div class="wm"><div class="t1">STEEL <b>HORIZON</b><i>2</i></div><div class="t2">ARMOR IN THREE DIMENSIONS</div></div></div>
     <div class="rpbox"><div class="v" id="menuRP">0</div><div class="l">RESEARCH POINTS</div></div>
   </div>
   <div class="modes" id="modes">
@@ -381,6 +408,11 @@ body.nolock canvas#game,body.gate canvas#game{cursor:crosshair}
       <canvas data-art="tree"></canvas><div class="corner" id="treeProg">0 RESEARCHED</div>
       <div class="content"><div class="num">04 — ARSENAL</div><div class="title">Tech Tree</div><div class="tag">Every tank, its stats and its story.</div>
         <div class="more"><ul><li>Browse every tank by era and nation</li><li>Open any tank to walk round its 3D model</li><li>Compare guns, armour and mobility, then research it</li></ul><span class="cta">▶ OPEN</span></div></div>
+    </div>
+    <div class="mode soon" data-mode="inf" style="--accent:#9fd18a;--glow:rgba(159,209,138,.5)">
+      <canvas data-art="inf"></canvas><div class="corner">COMING SOON</div>
+      <div class="content"><div class="num">05 — ON FOOT</div><div class="title">Infantry</div><div class="tag">Fight on foot, from 1939 to today.</div>
+        <div class="more"><ul><li>First-person combat alongside the tanks</li><li>Soldiers and small arms of all four eras</li><li>In development: not playable yet</li></ul><span class="cta">COMING SOON</span></div></div>
     </div>
   </div>
   <div class="bottom">
@@ -580,7 +612,7 @@ const MATCH_MINUTES = 10;         // point-capture battles always run to this cl
 const GAME_BUILD = '149d73583570';  // stamped by the build; changing it resets saved progress
 const IT_SAND = [0.45, 0.38, 0.255]; // (1.63) the one desert sand of the Italian tanks of 1940-43 (M13, M14, M15, L6, P40, L3)
 const MARK_RANGE = 10; // (1.65) metres: how close an enemy must be (and in plain view) before you get a marker for it
-const GAME_VERSION = '1.78';
+const GAME_VERSION = '1.80';
 const DEBUG = false;            // debug/test flag — keep false for release
 const VERSION = '1.0';
 
@@ -8201,6 +8233,7 @@ const GAME_MODES = {
   jugg: { name: 'Juggernaut', short: 'Juggernaut', desc: 'Three players or AI crews command 1,000-tonne Ratte land battleships. Everyone else teams up to sink all three before the 10-minute clock runs out.' },
   convoy: { name: 'Intercept Convoy', short: 'Convoy', desc: 'Red escorts waves of supply convoys across the battlefield. Blue destroys as many trucks as it can. More kills than deliveries when the clock runs out and Blue wins.' },
 };
+GAME_MODES.inf = { name: 'Infantry', short: 'Infantry', desc: 'Fight on foot beside the tanks, first person, from 1939 to today. Coming soon: not playable yet.', soon: true }; // (1.80) shown in the pickers, cannot be picked yet
 const GM_ORDER = ['cap', 'tdm'];
 // convoy waves: [start time s, vehicles, columns] — later waves split into two columns on different lanes
 const CONVOY_WAVES = [[20, 5, 1], [95, 5, 1], [170, 6, 1], [245, 8, 2], [320, 6, 1], [395, 9, 2], [455, 6, 1]];
@@ -11890,8 +11923,10 @@ const Tank3D = {
           //      has a crease all the way round; inside, the 2 cm Flakvierling 38: four guns in two pairs one above the other, 20-round magazines
           //      standing out of their left sides, the gunner's seat and sight behind. Ostwind: six sides of 25 mm plate leaning inward, the
           //      3.7 cm Flak 43 inside with its shield, the long barrel and its flash hider out over the front.
-          const WB = G.flak === 'wirbel', NS = WB ? 9 : 6, ROT = WB ? Math.PI / 9 : Math.PI / 6, R0 = WB ? 1.0 : 1.08, R1 = WB ? 1.14 : 1.02, R2 = WB ? 1.02 : 0.86, Z1 = WB ? 0.42 : 0.0, Z2 = WB ? 0.84 : 0.88, TH = 0.05;
-          const pt = (k, r, z) => { const a = ROT + k / NS * TAU; return [Math.cos(a) * r, Math.sin(a) * r, z]; };
+          // (1.80) the Ostwind redone from reference: its six plates flare OUT towards the open top (a V seen from behind, not a pyramid), and the
+          //      turret is a little longer than it is wide, flats to the front and rear, the corners at the sides
+          const WB = G.flak === 'wirbel', NS = WB ? 9 : 6, ROT = WB ? Math.PI / 9 : Math.PI / 6, R0 = WB ? 1.0 : 0.9, R1 = WB ? 1.14 : 1.0, R2 = WB ? 1.02 : 1.1, Z1 = WB ? 0.42 : 0.0, Z2 = WB ? 0.84 : 0.9, TH = 0.05, EX = WB ? 1 : 1.1;
+          const pt = (k, r, z) => { const a = ROT + k / NS * TAU; return [Math.cos(a) * r * EX, Math.sin(a) * r, z]; };
           cyl(TUR, [0, 0, -0.06], 'z', 0.1, 0.9, C(DRK), 24, 0, 0.88, false);
           for (let k = 0; k < NS; k++) {
             const k2 = k + 1, front = Math.cos(ROT + (k + 0.5) / NS * TAU) > 0.9; // the front face is cut down for the guns at low elevation
@@ -11905,7 +11940,8 @@ const Tank3D = {
             // weld beads along the corners
             if (WB) tube(TUR, [[pt(k, R0 + 0.004, 0.02), 0.01], [pt(k, R1 + 0.004, Z1), 0.01], [pt(k, R2 + 0.004, zt), 0.01]], C(GRY, 0.85));
           }
-          box(TUR, -0.95, 0.95, -0.95, 0.95, -0.02, 0.0, C(DRK, 0.7)); // the floor
+          { const F = WB ? 0.95 : 0.76; box(TUR, -F, F, -F, F, -0.02, 0.0, C(DRK, 0.7)); } // the floor (1.80: inside the Ostwind's narrower base)
+          if (!WB) for (let k = 0; k < NS; k++) { const k2 = k + 1, front = Math.cos(ROT + (k + 0.5) / NS * TAU) > 0.9, zt = front ? Z2 - 0.34 : Z2; tube(TUR, [[pt(k, R0 + 0.004, 0.02), 0.011], [pt(k, R2 + 0.004, zt), 0.011]], C(GRY, 0.85)); if (!front) for (const f of [0.3, 0.7]) { const a0 = pt(k, R2, zt), a1 = pt(k2, R2, zt), q = [lerp(a0[0], a1[0], f), lerp(a0[1], a1[1], f), zt - 0.05]; box(TUR, q[0] - 0.03, q[0] + 0.03, q[1] - 0.03, q[1] + 0.03, q[2] - 0.03, q[2] + 0.03, C(GRY, 0.8)); } } // (1.80) weld seams up the corners, lifting lugs under the rim
           coax = null;
           if (WB) {
             // the Flakvierling: a cradle on a pedestal, the four guns, their magazines, the seat and the reflector sight
@@ -15002,7 +15038,7 @@ const Tank3D = {
             // the driver's plate: the visor block (right of centre), the hull DT in its ball (left), the headlamp and its guard and the horn (right),
             // the vent hood jutting out at the top edge
             { const c = onSeg(NOSE[4], NOSE[5], 0.5, 0.14, 0.02, drv); obox(HL, c, [0, 1, 0], drv.u, drv.n, 0.36, 0.18, 0.08, PA.map(q => q * 0.9)); obox(HL, V3.add(c, V3.mul(drv.n, 0.042)), [0, 1, 0], drv.u, drv.n, 0.26, 0.022, 0.004, BLK); for (const dy of [-0.13, 0.13]) obox(HL, V3.add(c, V3.add([0, dy, 0], V3.mul(drv.u, 0.12))), [0, 1, 0], drv.u, drv.n, 0.05, 0.06, 0.06, PA.map(q => q * 0.85)); }
-            { const c = onSeg(NOSE[4], NOSE[5], 0.42, -0.58, 0.0, drv); cyl(HL, V3.add(c, V3.mul(drv.n, -0.04)), 'x', 0.1, 0.17, C(PA, 0.85), 18, 0, 0.17, true, C(PA, 0.9)); for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; cyl(HL, V3.add(c, [0.06, Math.cos(a) * 0.19, Math.sin(a) * 0.19]), 'x', 0.02, 0.018, C(PA, 0.8), 6); } const R_ = [[0.14, 0], [0.13, 0.05], [0.09, 0.09], [0.05, 0.1]].map(([r, h]) => circle(r, 14).map(([a, b]) => V3.add(c, [0.06 + h, a, b]))); sLoft(HL, R_, V3.add(c, [-0.2, 0, 0])); cyl(HL, V3.add(c, [0.16, 0, 0]), 'x', 0.14, 0.022, C(BLK), 8, 0, 0.022, true, C(BLK)); }
+            { const c = onSeg(NOSE[4], NOSE[5], 0.42, -0.58, 0.0, drv); this._bow = V3.add(c, [0.3, 0, 0]); cyl(HL, V3.add(c, V3.mul(drv.n, -0.04)), 'x', 0.1, 0.17, C(PA, 0.85), 18, 0, 0.17, true, C(PA, 0.9)); for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; cyl(HL, V3.add(c, [0.06, Math.cos(a) * 0.19, Math.sin(a) * 0.19]), 'x', 0.02, 0.018, C(PA, 0.8), 6); } const R_ = [[0.14, 0], [0.13, 0.05], [0.09, 0.09], [0.05, 0.1]].map(([r, h]) => circle(r, 14).map(([a, b]) => V3.add(c, [0.06 + h, a, b]))); sLoft(HL, R_, V3.add(c, [-0.2, 0, 0])); cyl(HL, V3.add(c, [0.16, 0, 0]), 'x', 0.14, 0.022, C(BLK), 8, 0, 0.022, true, C(BLK)); }
             { const c = onSeg(NOSE[4], NOSE[5], 0.72, 0.68, 0.0, drv); cyl(HL, V3.add(c, [-0.02, 0, 0]), 'x', 0.05, 0.1, C(PA, 0.85), 14, 0, 0.1, true, C(PA, 0.9)); cyl(HL, V3.add(c, [0.02, 0, 0]), 'x', 0.1, 0.085, C(PA, 0.9), 16, 0, 0.085, true, C(WHT)); cyl(HL, V3.add(c, [0.115, 0, 0]), 'x', 0.008, 0.065, C([0.92, 0.92, 0.86]), 12);
               const h_ = onSeg(NOSE[4], NOSE[5], 0.8, 0.95, 0.0, drv); cyl(HL, V3.add(h_, [-0.02, 0, 0]), 'x', 0.06, 0.05, C(PA, 0.85), 12, 0, 0.06, true, C(PA, 0.8)); }
             { const c = onSeg(NOSE[4], NOSE[5], 0.96, 0.36, 0.0, drv); box(HL, c[0] - 0.02, c[0] + 0.13, 0.25, 0.47, c[2] - 0.08, c[2] + 0.03, C(PA, 0.9), C(PA, 0.98)); box(HL, c[0] + 0.1, c[0] + 0.132, 0.28, 0.44, c[2] - 0.08, c[2] - 0.05, C(BLK)); }
@@ -16537,7 +16573,7 @@ const Tank3D = {
             { const p = (y, z) => [lerp(-1.3, -1.05, z / TR), y * lerp(0.7, 0.48, z / TR) / 0.7, z], n = nrm([-TR, 0, 0.25]), e2 = nrm([0.25, 0, TR]), hc = p(0.178, 0.42);
               const G_ = []; for (let i = 0; i <= 12; i++) { const a = 0.1 + i / 12 * (Math.PI - 0.2); G_.push([add(hc, add([0, Math.cos(a) * 0.4, 0], add(mul(e2, Math.sin(a) * 0.4), mul(n, 0.02)))), 0.012]); } tube(TUR, G_, C(PA, 0.9));
               cyl(TUR, add(p(-0.5, 0.45), mul(n, -0.01)), 'x', -0.03, 0.06, C(PA, 0.95), 14, 0, 0.055, true, C(PA, 1.0)); ob(TUR, add(p(-0.12, 0.45), mul(n, 0.02)), [0, 1, 0], e2, n, 0.04, 0.09, 0.03, PA.map(q => q * 0.85)); for (const dz of [-0.08, 0.08]) bolt(TUR, add(p(-0.12, 0.45 + dz), mul(n, 0.005)), n, 0.012); }
-            coax = [1.24, 0.38, 0.32];
+            coax = [1.24, 0.38, 0.32]; this._bow = [2.98, 0.5, 1.72];
             this._ww2 = { H: ZR, gz, gx, gy: 0, gr: 0.065, ge: 5.03, c: PA };
           } else
           if (d.id === 'tiger1') {
@@ -16729,8 +16765,203 @@ const Tank3D = {
               for (let i = 0; i + 1 < pl.length; i++) { const [a, b] = [pl[i], pl[i + 1]]; poly(TUR, [[a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]], C(PA, 0.95), [-1.0, 0, 0.5]); }
               poly(TUR, pl.map(([x, y]) => [x, y, z0]), C(PA, 0.7), [-1.0, 0, 1]); for (const s of [-1, 1]) poly(TUR, [[-0.7, s * 0.6, z1 + 0.01], [-1.3, s * 0.6, z1 + 0.01], [-1.5, s * 0.41, z1 + 0.01], [-1.5, s * 0.07, z1 + 0.01], [-0.8, s * 0.07, z1 + 0.01]], C(PA, 1.0), [-1.0, s * 0.3, 0]);
               box(TUR, -1.28, -0.9, -0.07, 0.07, z1 - 0.05, z1 + 0.005, C([0.1, 0.1, 0.1])); for (const s of [-1, 1]) for (const x of [-1.05, -1.35]) { box(TUR, x - 0.03, x + 0.03, ...sgy(s * 0.6, s * 0.635), z1 - 0.14, z1 + 0.01, C(PA, 0.8)); } for (const y of [-0.25, 0.25]) box(TUR, -1.535, -1.52, y - 0.03, y + 0.03, z1 - 0.12, z1 - 0.02, C(PA, 0.8)); });
-            coax = [1.49, 0.42, gz + 0.03];
+            coax = [1.49, 0.42, gz + 0.03]; this._bow = [2.7, 0.5, 1.685];
             this._ww2 = { H: ZR, gz, gx, gy: 0, gr: 0.05, ge: 5.075, c: PA };
+          } else
+          if (d.id === 'tiger2') {
+            // ---- (1.79) Tiger II (H), Henschel turret, built from nothing off the user's nineteen views. HULL: the long upper glacis in one plate
+            //      from the roof to the sharp nose, the lower glacis under it, the side plates leaning in over the tracks, the hull floor between
+            //      the tracks, the rear plate; the front mudguards over the track fronts angled with the glacis and turned down at the lip, the
+            //      vertical nose ears with their big tow shackles, the ball MG, the two lifting loops and the small hooks on the glacis, the Bosch
+            //      light; the skirts along the sponson edges; the rear mudguards. The roof: driver's and radio operator's hatches with periscopes,
+            //      the vent, the lifting loops; the engine deck: the two round fan grilles with their spoked guards, the two rectangular grilles
+            //      behind, the small cap, the big dome, the two rear caps, the hatch frame, the antenna. The rear plate: the two exhausts with
+            //      their dished guards, the round cover, the jack brackets on the left, the wooden jack block on the right, the corner lifting
+            //      eyes, the tow fittings; tow cables and tools down the sides. RUNNING GEAR: nine stations of 800 mm road wheels interleaved
+            //      (five outer, four inner, two discs each), the front sprocket, the rear idler, no return rollers. TURRET: the long Henschel
+            //      turret, the flat front plate leaning back a little, the short chamfered cheeks, the sides leaning in, the flat rear with the
+            //      escape hatch and its pistol port; the Saukopf mantlet (elevates with the gun); the 8.8 cm KwK 43 L/71 in its two parts with its
+            //      own two-chamber brake (two rounded windows a side, the baffle, the cap); the cupola on the left with seven hooded blocks and the
+            //      lid on its arm, the AA ring with the MG 34 and its saddle drum (the roof MG); the loader's hatch, the close-defence port, the
+            //      vent, the periscope, the lifting sockets; the hooks down the sides; the crosses.
+            const PA = [0.6, 0.53, 0.36], DK = PA.map(q => q * 0.45), LT = PA.map(q => q * 1.1), RB = [0.12, 0.12, 0.115], BLK = [0.03, 0.03, 0.03], RUST = [0.32, 0.22, 0.15],
+              LNK = [0.3, 0.29, 0.27], LNKD = [0.12, 0.12, 0.11], CBL = [0.36, 0.37, 0.38], STE = [0.42, 0.42, 0.42], GLS = [0.25, 0.4, 0.5], WOOD = [0.5, 0.4, 0.28],
+              MESH = [0.1, 0.1, 0.095], WIRE = [0.45, 0.44, 0.4], WHT = [0.92, 0.92, 0.9], SIDE = [0.32, 0.31, 0.28];
+            const sgy = (a, b) => [Math.min(a, b), Math.max(a, b)], add = V3.add, mul = V3.mul, nrm = V3.norm, crs = V3.cross, sub = V3.sub;
+            const Q = (g, pts, col, ctr, sd = 0) => col ? poly(g, pts, C(col), ctr, sd) : TP(g, pts, ctr);
+            const onP = (g, o, e1, e2, n, pts, col, lift = 0.006, sd = 0) => poly(g, pts.map(([a, b]) => add(o, add(mul(e1, a), add(mul(e2, b), mul(n, lift))))), C(col), add(o, mul(n, -0.3)), sd);
+            const ob = (g, c, u, v, w, a, b, t, col, sd = 0) => oboxS(g, c, u, v, w, a, b, t, col, sd);
+            const prX = (g, prof, x0, x1, col, sd = 0) => { const cy = prof.reduce((s, p) => s + p[0], 0) / prof.length, cz = prof.reduce((s, p) => s + p[1], 0) / prof.length, ctr = [(x0 + x1) / 2, cy, cz]; for (let i = 0; i < prof.length; i++) { const j = (i + 1) % prof.length; Q(g, [[x0, prof[i][0], prof[i][1]], [x0, prof[j][0], prof[j][1]], [x1, prof[j][0], prof[j][1]], [x1, prof[i][0], prof[i][1]]], col, ctr, sd); } Q(g, prof.map(([y, z]) => [x0, y, z]), col, ctr, sd); Q(g, prof.map(([y, z]) => [x1, y, z]), col, ctr, sd); };
+            const prY = (g, prof, y0, y1, col, sd = 0, colE) => { const cx = prof.reduce((s, p) => s + p[0], 0) / prof.length, cz = prof.reduce((s, p) => s + p[1], 0) / prof.length, ctr = [cx, (y0 + y1) / 2, cz]; for (let i = 0; i < prof.length; i++) { const j = (i + 1) % prof.length; Q(g, [[prof[i][0], y0, prof[i][1]], [prof[j][0], y0, prof[j][1]], [prof[j][0], y1, prof[j][1]], [prof[i][0], y1, prof[i][1]]], col, ctr, sd); } Q(g, prof.map(([x, z]) => [x, y0, z]), colE || col, ctr, sd); Q(g, prof.map(([x, z]) => [x, y1, z]), colE || col, ctr, sd); };
+            const bolt = (g, p, n, r = 0.012, col = LT, sd = 0) => { const u = nrm(crs(n, Math.abs(n[2]) > 0.9 ? ex : ez)), w = crs(n, u); poly(g, circle(r, 6).map(([a, b]) => add(p, add(mul(u, a), add(mul(w, b), mul(n, 0.007))))), C(col), add(p, mul(n, -0.2)), sd); };
+            const bolts = (g, a, b, n, nv, r, col, sd) => { for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) : 0; bolt(g, [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)], nv, r, col, sd); } };
+            const ring = (g, c, ax, R, r, col, n = 20, sd = 0) => { const u = nrm(crs(ax, Math.abs(ax[2]) > 0.9 ? ex : ez)), w = crs(ax, u), P_ = []; for (let i = 0; i <= n; i++) { const a = i / n * TAU; P_.push([add(c, add(mul(u, Math.cos(a) * R), mul(w, Math.sin(a) * R))), r]); } tube(g, P_, col); };
+            const cross = (g, o, e1, e2, n, s, lift = 0.008) => { const a = s, b = s * 0.3, c = s * 0.2, w = s * 0.08; onP(g, o, e1, e2, n, [[-a, -b], [a, -b], [a, b], [-a, b]], WHT, lift); onP(g, o, e1, e2, n, [[-b, -a], [b, -a], [b, a], [-b, a]], WHT, lift); onP(g, o, e1, e2, n, [[-a + w, -c], [a - w, -c], [a - w, c], [-a + w, c]], BLK, lift + 0.003); onP(g, o, e1, e2, n, [[-c, -a + w], [c, -a + w], [c, a - w], [-c, a - w]], BLK, lift + 0.003); };
+            const ZR = 1.95, YT = 1.43, ZS = 1.25, YSb = 1.8, YL = 1.07, ZB = 0.5, XG = 2.75, XN = 3.69, ZN = 1.25, XB = 3.2, XR = -3.55, XRB = -3.69, ZRB = 0.78;
+            // ---- running gear: 0.78 m tracks; nine stations of 800 mm road wheels, five outer stations and four inner, two discs each; the
+            //      sprocket in front, the idler behind; the top run lies on the wheels
+            const OW = 1.88, IW = 1.1, TH = 0.075, WR = 0.4, WZ = WR + TH, WX = [2.29, 1.77, 1.25, 0.73, 0.21, -0.31, -0.83, -1.35, -1.87], SX = 2.99, SZ = 0.78, SR = 0.36, IX = -2.96, IZ = 0.62, IR = 0.33;
+            for (const sy of [-1, 1]) {
+              const loop = [], arc = (cx, cz, r, a0, a1, n) => { for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n); loop.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r]); } };
+              arc(SX, SZ, SR + TH, Math.PI / 2 + 0.3, -0.9, 14); arc(WX[0], WZ, WR + TH, -0.9, -Math.PI / 2, 4); arc(WX[8], WZ, WR + TH, -Math.PI / 2, -Math.PI + 0.7, 4); arc(IX, IZ, IR + TH, -Math.PI + 0.7, -1.5 * Math.PI + 0.3, 12);
+              for (let i = WX.length - 1; i >= 0; i--) arc(WX[i], WZ, WR + TH, Math.PI / 2 + 0.15, Math.PI / 2 - 0.15, 1);
+              trackLoop(sy, sy * OW, sy * IW, TH, loop);
+              WX.forEach((x, k) => { const outer = k % 2 === 0, i0 = groups.hull.length, Ys = outer ? [1.83, 1.43] : [1.63, 1.24];
+                for (const y0 of Ys) { cyl(HL, [x, sy * y0, WZ], 'y', -sy * 0.09, WR, C(RB), 30, 0, WR, true, C(RB, 0.85));
+                  faceDisc(x, sy * (y0 + 0.003), WZ, WR - 0.055, sy, PA.map(q => q * 0.86), 28); faceRing(x, sy * (y0 + 0.005), WZ, WR - 0.075, WR - 0.065, sy, PA.map(q => q * 0.66), 28); dots(x, sy * (y0 + 0.007), WZ, WR - 0.09, 16, 0.012, sy, DK);
+                  faceRing(x, sy * (y0 + 0.006), WZ, 0.17, 0.19, sy, PA.map(q => q * 0.7), 24); faceDisc(x, sy * (y0 + 0.008), WZ, 0.12, sy, PA.map(q => q * 0.92), 20); dots(x, sy * (y0 + 0.011), WZ, 0.09, 8, 0.014, sy, DK); faceDisc(x, sy * (y0 + 0.011), WZ, 0.05, sy, PA.map(q => q * 1.04), 14); }
+                if (outer) cyl(HL, [x, sy * 1.83, WZ], 'y', sy * 0.06, 0.07, C(PA, 0.85), 12, 0, 0.06, true, C(PA, 0.98));
+                tagWheel(i0, sy, x, WZ, WR); cyl(HL, [x, sy * YL, WZ], 'y', sy * (1.16 - YL), 0.07, C(PA, 0.55), 10); });
+              // the sprocket: two toothed rings, the dished centre with its bolts, the final drive
+              { const i0 = groups.hull.length, yo = sy * (OW - 0.02);
+                for (const yy of [OW - 0.03, IW + 0.1]) { ring(HL, [SX, sy * (yy - 0.03), SZ], [0, 1, 0], SR - 0.03, 0.032, C(PA, 0.78), 28); for (let k = 0; k < 18; k++) { const a = k / 18 * TAU; ob(HL, [SX + Math.cos(a) * (SR + 0.01), sy * (yy - 0.03), SZ + Math.sin(a) * (SR + 0.01)], [Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)], 0.09, 0.05, 0.065, PA.map(q => q * 0.72)); } }
+                cyl(HL, [SX, yo - sy * 0.02, SZ], 'y', -sy * 0.04, SR - 0.04, C(PA, 0.82), 26, 0, SR - 0.04, true, C(PA, 0.86)); faceRing(SX, yo + sy * 0.004, SZ, 0.2, 0.22, sy, PA.map(q => q * 0.66), 22); dots(SX, yo + sy * 0.006, SZ, 0.26, 10, 0.014, sy, DK);
+                cyl(HL, [SX, yo, SZ], 'y', -sy * (OW - IW - 0.1), 0.13, C(PA, 0.7), 18); faceDisc(SX, yo + sy * 0.003, SZ, 0.14, sy, PA.map(q => q * 0.95), 6); dots(SX, yo + sy * 0.006, SZ, 0.1, 8, 0.015, sy, DK); cyl(HL, [SX, yo, SZ], 'y', sy * 0.05, 0.06, C(PA, 0.85), 10, 0, 0.05, true, C(PA, 0.95));
+                tagWheel(i0, sy, SX, SZ, SR); cyl(HL, [SX - 0.06, sy * YL, SZ], 'y', sy * (IW - YL + 0.08), 0.26, C(PA, 0.72), 20, 0, 0.26, true, C(PA, 0.8)); }
+              // the idler: dished, the spokes, the hub
+              { const i0 = groups.hull.length; for (const yy of [OW - 0.02, IW + 0.12]) { cyl(HL, [IX, sy * yy, IZ], 'y', -sy * 0.1, IR, C(PA, 0.8), 28, 0, IR, true, C(PA, 0.82)); faceRing(IX, sy * (yy + 0.004), IZ, IR - 0.05, IR - 0.035, sy, PA.map(q => q * 0.66), 26); }
+                for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; ob(HL, [IX + Math.cos(a) * 0.17, sy * (OW + 0.0), IZ + Math.sin(a) * 0.17], [Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)], 0.17, 0.03, 0.04, PA.map(q => q * 0.75)); }
+                faceDisc(IX, sy * (OW + 0.003), IZ, 0.11, sy, PA.map(q => q * 0.9), 18); cyl(HL, [IX, sy * (OW - 0.02), IZ], 'y', sy * 0.07, 0.07, C(PA, 0.85), 12, 0, 0.06, true, C(PA, 0.95)); tagWheel(i0, sy, IX, IZ, IR); cyl(HL, [IX + 0.08, sy * YL, IZ], 'y', sy * (IW - YL + 0.1), 0.09, C(PA, 0.6), 12); }
+            }
+            // ---- the hull: roof, upper glacis in one plate to the sharp nose, lower glacis, the side plates leaning in, the sponson floors,
+            //      the tub sides between the tracks, the rear plate, belly
+            const gp = (t, y) => [lerp(XG, XN, t), y, lerp(ZR, ZN, t)], gn = nrm([ZR - ZN, 0, XN - XG]), ge = nrm([XN - XG, 0, ZN - ZR]);
+            Q(HL, [[XG, -YT, ZR], [XR, -YT, ZR], [XR, YT, ZR], [XG, YT, ZR]], null, [0, 0, 0]);
+            Q(HL, [[XG, -YT, ZR], [XG, YT, ZR], [XN, YSb, ZN], [XN, -YSb, ZN]], null, [0, 0, 0.6]);
+            Q(HL, [[XN, -YL, ZN], [XN, YL, ZN], [XB, YL, ZB], [XB, -YL, ZB]], null, [0, 0, 0.9]);
+            Q(HL, [[XB, -YL, ZB], [XB, YL, ZB], [-3.25, YL, ZB], [-3.25, -YL, ZB]], DK, [0, 0, 1]);
+            Q(HL, [[XR, -YT, ZR], [XR, YT, ZR], [XRB + (XR - XRB) * 0 - 0.0 + (XR - XRB) * ((ZS - ZRB) / (ZR - ZRB)), YSb, ZS], [XRB + (XR - XRB) * ((ZS - ZRB) / (ZR - ZRB)), -YSb, ZS]], null, [0, 0, 1]);
+            { const xs = XRB + (XR - XRB) * ((ZS - ZRB) / (ZR - ZRB)); Q(HL, [[xs, -YL, ZS], [xs, YL, ZS], [XRB, YL, ZRB], [XRB, -YL, ZRB]], null, [0, 0, 1]); }
+            Q(HL, [[XRB, -YL, ZRB], [XRB, YL, ZRB], [-3.25, YL, ZB], [-3.25, -YL, ZB]], DK, [0, 0, 1]);
+            const xsR = XRB + (XR - XRB) * ((ZS - ZRB) / (ZR - ZRB));
+            for (const s of [-1, 1]) {
+              Q(HL, [[XG, s * YT, ZR], [XN, s * YSb, ZN], [xsR, s * YSb, ZS], [XR, s * YT, ZR]], null, [0, 0, 1.2]);
+              Q(HL, [[XN, s * YL, ZS], [XN, s * YSb, ZS], [xsR, s * YSb, ZS], [xsR, s * YL, ZS]], DK, [0, 0, 2]);
+              Q(HL, [[XN, s * YL, ZN], [XB, s * YL, ZB], [-3.25, s * YL, ZB], [XRB, s * YL, ZRB], [xsR, s * YL, ZS], [XN, s * YL, ZS]], SIDE, [0, 0, 0.9]);
+              // the skirts along the sponson edge, in five plates
+              for (const [xa, xb] of [[3.4, 2.1], [2.08, 0.75], [0.73, -0.6], [-0.62, -1.95], [-1.97, xsR + 0.05]]) { box(HL, xb, xa, ...sgy(s * (YSb + 0.04), s * (YSb + 0.08)), ZS - 0.12, ZS + 0.005, C(PA, 0.96), C(PA, 0.9)); box(HL, xb, xa, ...sgy(s * YSb, s * (YSb + 0.08)), ZS - 0.005, ZS + 0.005, C(PA, 0.9)); bolts(HL, [xa - 0.08, s * (YSb + 0.082), ZS - 0.04], [xb + 0.08, s * (YSb + 0.082), ZS - 0.04], 4, [0, s, 0], 0.01); }
+              // the front mudguard over the track front: in the slope of the glacis, turned down at its lip
+              { const y0 = s * (IW - 0.02), y1 = s * OW, A = [3.1, 1.74], Bq = [3.76, 1.24], Lp = [3.79, 1.12];
+                for (const [p, q, k] of [[A, Bq, 0.97], [Bq, Lp, 0.9]]) { const P_ = [[p[0], y0, p[1]], [p[0], y1, p[1]], [q[0], y1, q[1]], [q[0], y0, q[1]]]; Q(HL, P_, null, [p[0] - 0.5, s * 1.5, p[1] - 1]); Q(HL, P_.map(r => [r[0] - 0.012, r[1], r[2] - 0.012]), DK, [p[0] + 0.5, s * 1.5, p[1] + 1]); }
+                for (const y of [y0, y1]) poly(HL, [[A[0], y, A[1]], [Bq[0], y, Bq[1]], [Lp[0], y, Lp[1]], [Lp[0] - 0.012, y, Lp[1]], [Bq[0] - 0.012, y, Bq[1] - 0.012], [A[0] - 0.012, y, A[1] - 0.012]], C(PA, 0.85), [A[0], y - s, A[1]]);
+                bolts(HL, [3.2, s * 1.2, 1.67], [3.2, s * 1.8, 1.67], 3, gn, 0.011); }
+              // the nose ears and the big tow shackles hanging from them
+              { const y = s * (YL - 0.04); prY(HL, [[3.6, 1.38], [3.86, 1.18], [3.84, 0.98], [3.5, 0.78], [3.3, 0.78]], y - 0.045, y + 0.045, PA.map(q => q * 0.92)); poly(HL, circle(0.05, 12).map(([a, b]) => [3.72 + a, y + s * 0.047, 1.05 + b]), C(BLK), [3.72, y, 1.05]);
+                cyl(HL, [3.72, y - 0.08, 1.05], 'y', 0.16, 0.035, C(STE, 0.75), 10, 0, 0.035, true, C(STE, 0.85));
+                tube(HL, [[[3.72, y - s * 0.075, 1.05], 0.03], [[3.84, y - s * 0.075, 0.86], 0.03], [[3.88, y, 0.76], 0.03], [[3.84, y + s * 0.075, 0.86], 0.03], [[3.72, y + s * 0.075, 1.05], 0.03]], C(STE, 0.8)); }
+              // the rear mudguard over the idler, angled down and out
+              { const y0 = s * 1.08, y1 = s * (OW + 0.05), P_ = [[xsR + 0.02, y0, ZS], [xsR + 0.02, y1, ZS], [-3.98, y1, 1.08], [-3.98, y0, 1.08]]; Q(HL, P_, null, [-3.5, s * 1.4, 0.4]); Q(HL, P_.map(p => [p[0], p[1], p[2] - 0.012]), DK, [-3.5, s * 1.4, 2.4]); box(HL, -3.99, -3.96, ...sgy(y0, y1), 1.0, 1.08, C(PA, 0.85)); }
+            }
+            // ---- the glacis: the ball MG on the right, the lifting loops at the top, the two small hooks, the Bosch light; the panel line
+            { const m = gp(0.38, 0.55); const R_ = [[0.17, 0], [0.165, 0.045], [0.13, 0.095], [0.075, 0.125]].map(([r, u]) => circle(r, 18).map(([a, b]) => add(m, add(mul(gn, u), add([0, a, 0], mul(ge, -b))))));
+              for (let i = 0; i + 1 < R_.length; i++) for (let k = 0; k < 18; k++) { const q = (k + 1) % 18; poly(HL, [R_[i][k], R_[i][q], R_[i + 1][q], R_[i + 1][k]], C(PA, 0.94), sub(m, gn)); } poly(HL, R_[3], C(PA, 0.96), sub(m, gn));
+              const mt = add(m, mul(gn, 0.12)); cyl(HL, [mt[0] - 0.02, mt[1], mt[2]], 'x', 0.2, 0.024, C([0.12, 0.12, 0.12]), 8, 0, 0.022, true, C(BLK)); for (let k = 0; k < 4; k++) cyl(HL, [mt[0] + 0.18 + k * 0.025, mt[1], mt[2]], 'x', 0.009, 0.028, C([0.06, 0.06, 0.06]), 8);
+              for (const y of [-0.85, 0.85]) { const p = gp(0.06, y); tube(HL, [[add(p, mul(ge, -0.06)), 0.022], [add(add(p, mul(ge, -0.06)), mul(gn, 0.11)), 0.022], [add(add(p, mul(ge, 0.08)), mul(gn, 0.11)), 0.022], [add(p, mul(ge, 0.08)), 0.022]], C(PA, 0.9)); }
+              for (const y of [-0.55, 0.3]) { const p = gp(0.66, y); for (const q of [-1, 1]) prY(HL, [[0, 0], [0.06, 0], [0.05, 0.07], [0.01, 0.07]].map(([a, b]) => { const r = add(add(p, mul(ge, a - 0.03)), mul(gn, b)); return [r[0], r[2]]; }), y + q * 0.025 - 0.008, y + q * 0.025 + 0.008, PA.map(c => c * 0.88)); }
+              { const p = gp(0.1, -1.12), L_ = add(p, mul(gn, 0.17)); cyl(HL, [p[0], p[1], p[2]], 'z', 0.1, 0.02, C(PA, 0.8), 8); cyl(HL, [L_[0] - 0.06, L_[1], L_[2]], 'x', 0.11, 0.065, C(PA, 0.95), 14, 0, 0.07, true, C(PA, 0.92)); box(HL, L_[0] + 0.048, L_[0] + 0.052, L_[1] - 0.03, L_[1] + 0.03, L_[2] - 0.007, L_[2] + 0.007, C(BLK)); lampAt(L_[0] + 0.055, L_[1], L_[2], 'f'); }
+              const o = gp(0.0, 0); onP(HL, add(o, mul(ge, 0.05)), [0, 1, 0], ge, gn, [[-1.38, -0.008], [1.38, -0.008], [1.38, 0.008], [-1.38, 0.008]], PA.map(q => q * 0.8), 0.003); }
+            // ---- the front roof: the driver's and radio operator's hatches with their periscopes, the driver's roof periscope, the vent, the loops
+            for (const s of [-1, 1]) { const cx = 2.2, cy = s * 0.72, z = ZR; cyl(HL, [cx, cy, z], 'z', 0.04, 0.3, C(PA, 0.88), 24, 0, 0.29, false); cyl(HL, [cx, cy, z + 0.04], 'z', 0.025, 0.28, C(PA, 0.98), 24, 0, 0.27, true, C(PA, 1.03));
+              box(HL, cx - 0.05, cx + 0.05, cy - s * 0.32, cy - s * 0.2, z + 0.06, z + 0.09, C(PA, 0.82)); cyl(HL, [cx - 0.1, cy - s * 0.27, z + 0.06], 'x', 0.2, 0.025, C(PA, 0.8), 8);
+              const px = cx + 0.33, py = cy; box(HL, px - 0.06, px + 0.06, py - 0.1, py + 0.1, z, z + 0.1, C(PA, 0.9), C(PA, 0.97)); box(HL, px + 0.06, px + 0.063, py - 0.07, py + 0.07, z + 0.035, z + 0.07, C(GLS)); box(HL, px - 0.08, px + 0.09, py - 0.12, py + 0.12, z + 0.1, z + 0.115, C(PA, 0.85)); }
+            cyl(HL, [2.35, 0, ZR], 'z', 0.06, 0.13, C(PA, 0.85), 18, 0, 0.12, false); cyl(HL, [2.35, 0, ZR + 0.06], 'z', 0.025, 0.15, C(PA, 0.96), 18, 0, 0.145, true, C(PA, 1.02));
+            for (const y of [-1.15, 1.15]) tube(HL, [[[1.55, y, ZR], 0.018], [[1.55, y, ZR + 0.09], 0.018], [[1.75, y, ZR + 0.09], 0.018], [[1.75, y, ZR], 0.018]], C(PA, 0.88));
+            // ---- the engine deck: the two round fan grilles with their spoked guards, the narrow grilles by the turret, the rectangular grilles
+            //      behind, the small cap, the big dome, the two rear caps, the access-hatch frame, the antenna, the deck lifting eyes
+            { const zt = ZR + 0.012, mesh = (x0, x1, y0, y1, h = 0.01) => { box(HL, x0, x1, y0, y1, ZR, ZR + h, C(PA, 0.75)); box(HL, x0 + 0.03, x1 - 0.03, y0 + 0.03, y1 - 0.03, ZR, ZR + h + 0.002, C(MESH));
+                  for (let x = x0 + 0.06; x < x1 - 0.03; x += 0.06) box(HL, x - 0.006, x + 0.006, y0 + 0.03, y1 - 0.03, ZR + h, ZR + h + 0.005, C(WIRE)); for (let y = y0 + 0.08; y < y1 - 0.03; y += 0.08) box(HL, x0 + 0.03, x1 - 0.03, y - 0.008, y + 0.008, ZR + h, ZR + h + 0.006, C(WIRE)); };
+              const cap = (x, y, r, h, k = 0.96) => { cyl(HL, [x, y, ZR], 'z', h, r, C(PA, 0.86), 22, 0, r - 0.01, false); cyl(HL, [x, y, ZR + h], 'z', 0.015, r - 0.01, C(PA, k), 22, 0, r - 0.03, true, C(PA, k * 1.04)); };
+              for (const s of [-1, 1]) { const c = [-2.12, s * 1.0]; cyl(HL, [c[0], c[1], ZR], 'z', 0.014, 0.36, C(PA, 0.8), 30, 0, 0.35, true, C(MESH)); ring(HL, [c[0], c[1], zt], ez, 0.34, 0.016, C(PA, 0.92), 30); ring(HL, [c[0], c[1], zt], ez, 0.22, 0.01, C(WIRE), 26); ring(HL, [c[0], c[1], zt], ez, 0.12, 0.009, C(WIRE), 20);
+                  for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; ob(HL, [c[0] + Math.cos(a) * 0.23, c[1] + Math.sin(a) * 0.23, zt], [Math.cos(a), Math.sin(a), 0], [-Math.sin(a), Math.cos(a), 0], ez, 0.22, 0.014, 0.01, WIRE); } poly(HL, circle(0.1, 16).map(([a, b]) => [c[0] + a, c[1] + b, zt + 0.004]), C(MESH.map(q => q * 2.4)), [c[0], c[1], ZR - 1]);
+                  mesh(-1.82, -1.42, ...sgy(s * 0.72, s * 1.3), 0.008); mesh(-3.13, -2.75, ...sgy(s * 0.62, s * 1.32)); box(HL, -3.2, -1.36, ...sgy(s * 0.58, s * 0.6), ZR, ZR + 0.012, C(PA, 0.8)); }
+              cap(-2.22, 0.0, 0.2, 0.06); cap(-2.9, -0.02, 0.29, 0.07); cap(-3.33, -0.42, 0.17, 0.05); cap(-3.33, 0.2, 0.14, 0.05);
+              tube(HL, [[[-1.6, -0.48, ZR + 0.008], 0.01], [[-2.42, -0.48, ZR + 0.008], 0.01], [[-2.6, -0.3, ZR + 0.008], 0.01], [[-2.6, 0.3, ZR + 0.008], 0.01], [[-2.42, 0.48, ZR + 0.008], 0.01], [[-1.6, 0.48, ZR + 0.008], 0.01]], C(PA, 0.8));
+              box(HL, -2.05, -1.95, 0.42, 0.55, ZR, ZR + 0.012, C(PA, 0.82)); box(HL, -2.05, -1.95, -0.55, -0.42, ZR, ZR + 0.012, C(PA, 0.82));
+              cyl(HL, [-2.42, -1.3, ZR], 'z', 0.04, 0.045, C(PA, 0.8), 10, 0, 0.035, true); whip(HL, [-2.42, -1.3, ZR + 0.04], 2.0, 0.01, 0.004, C([0.38, 0.36, 0.32]));
+              for (const y of [-1.25, 1.25]) tube(HL, [[[-3.38, y, ZR], 0.015], [[-3.38, y, ZR + 0.07], 0.015], [[-3.5, y, ZR + 0.07], 0.015], [[-3.5, y, ZR], 0.015]], C(PA, 0.85)); }
+            // the tow cables along both upper side plates with their eyes and clamps (stowage), the cleaning-rod tube on the left, the pick and
+            // the shovel on the right (stowage)
+            const sideP = (s, x, h) => { const z = ZS + h * (ZR - ZS), y = s * lerp(YSb, YT, h); return [x, y, z]; }, sn = s => nrm([0, s * (ZR - ZS), YSb - YT]);
+            for (const s of [-1, 1]) stow('metal', () => { const n = sn(s), x0 = 2.1, x1 = -3.0, h = 0.72, P_ = []; for (let k = 0; k <= 8; k++) P_.push([add(sideP(s, lerp(x0, x1, k / 8), h), mul(n, 0.03)), 0.022]); tube(HL, P_, C(CBL)); for (const xe of [x0 + 0.12, x1 - 0.12]) eye(HL, add(sideP(s, xe, h), mul(n, 0.03)), n, [Math.sign(xe), 0, 0], 0.1, 0.05, 0.017, C(CBL)); for (let x = 1.4; x > -2.6; x -= 1.0) { const p = sideP(s, x, h); ob(HL, add(p, mul(n, 0.02)), ex, nrm(crs(n, ex)), n, 0.04, 0.1, 0.05, STE.map(q => q * 0.6)); } });
+            stow('wood', () => { const n = sn(-1), p0 = add(sideP(-1, 1.6, 0.3), mul(n, 0.07)), p1 = add(sideP(-1, -2.4, 0.3), mul(n, 0.07)); tube(HL, [[p0, 0.055], [p1, 0.055]], C(PA, 0.9)); for (const p of [p0, p1]) cyl(HL, [p[0] - 0.02, p[1], p[2]], 'x', 0.04, 0.062, C(PA, 0.8), 12, 0, 0.062, true, C(PA, 0.85)); for (const x of [1.1, -0.4, -1.9]) { const p = add(sideP(-1, x, 0.3), mul(n, 0.02)); ob(HL, p, ex, nrm(crs(n, ex)), n, 0.05, 0.14, 0.05, STE.map(q => q * 0.6)); } });
+            stow('tool', () => { const n = sn(1), p0 = add(sideP(1, 1.5, 0.28), mul(n, 0.035)), p1 = add(sideP(1, 0.4, 0.28), mul(n, 0.035)); tube(HL, [[p0, 0.02], [p1, 0.02]], C(WOOD)); ob(HL, add(p1, [-0.02, 0, 0]), nrm(crs(n, ex)), ex, n, 0.32, 0.05, 0.03, STE.map(q => q * 0.8));
+              const q0 = add(sideP(1, -0.4, 0.28), mul(n, 0.035)), q1 = add(sideP(1, -1.3, 0.28), mul(n, 0.035)); tube(HL, [[q0, 0.02], [q1, 0.02]], C(WOOD)); ob(HL, add(q1, [-0.12, 0, 0]), ex, nrm(crs(n, ex)), n, 0.24, 0.2, 0.02, STE.map(q => q * 0.7)); });
+            // ---- the rear plate: the two exhausts in their dished guards, the round cover, the jack brackets, the wooden block, the lifting eyes
+            { const rn = nrm([-(ZR - ZRB), 0, XR - XRB]), re = nrm([XR - XRB, 0, ZR - ZRB]), rp = (y, z) => [XRB + (XR - XRB) * (z - ZRB) / (ZR - ZRB), y, z];
+              for (const y of [-0.62, 0.62]) { const b = add(rp(y, 0.95), mul(rn, 0.14)), t = add(rp(y, ZR + 0.12), mul(rn, 0.14));
+                cyl(HL, [b[0], y, 0.92], 'z', ZR + 0.08 - 0.92, 0.065, C(RUST), 12); tube(HL, [[[t[0], y, ZR + 0.06], 0.068], [[t[0] - 0.04, y, ZR + 0.14], 0.068], [[t[0] - 0.12, y, ZR + 0.19], 0.068]], C(RUST)); poly(HL, circle(0.05, 10).map(([a, c]) => [t[0] - 0.125, y + a, ZR + 0.19 + c]), C(BLK), [t[0], y, ZR]);
+                for (const z of [1.45, 1.8]) { const p = add(rp(y, z), mul(rn, 0.0)); ob(HL, add(p, mul(rn, 0.08)), [0, 1, 0], re, rn, 0.2, 0.04, 0.16, PA.map(q => q * 0.82)); }
+                const G_ = []; for (let k = 0; k <= 10; k++) { const a = lerp(-1.25, 1.25, k / 10); G_.push([Math.sin(a) * 0.3, (1 - Math.cos(a)) * 0.16]); }
+                for (let k = 0; k < 10; k++) { const [a, c] = [G_[k], G_[k + 1]]; const P_ = [[a, 0.82], [c, 0.82], [c, 1.28], [a, 1.28]].map(([q, z]) => add(rp(y + q[0], z), mul(rn, 0.02 + q[1] + (z - 0.82) * 0.15))); poly(HL, P_, C(PA, 0.95), add(rp(y, 1.0), mul(rn, 0.6))); poly(HL, P_.map(p => add(p, mul(rn, -0.01))), C(PA, 0.7), add(rp(y, 1.0), mul(rn, -0.4))); }
+                for (const q of [-1, 1]) { const p = add(rp(y + q * 0.33, 1.05), mul(rn, 0.04)); ob(HL, p, [0, 1, 0], re, rn, 0.05, 0.5, 0.08, PA.map(c => c * 0.88)); bolts(HL, add(rp(y + q * 0.33, 0.86), mul(rn, 0.08)), add(rp(y + q * 0.33, 1.24), mul(rn, 0.08)), 3, rn, 0.012); } }
+              { const c = add(rp(0, 0.92), mul(rn, 0.02)); for (const [r, h, k] of [[0.17, 0.03, 0.88], [0.1, 0.06, 0.96]]) { const P_ = circle(r, 20).map(([a, b]) => add(c, add([0, a, 0], add(mul(re, b), mul(rn, h))))); poly(HL, P_, C(PA, k), sub(c, rn)); } for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; bolt(HL, add(c, add([0, Math.cos(a) * 0.135, 0], add(mul(re, Math.sin(a) * 0.135), mul(rn, 0.03)))), rn, 0.012); } }
+              for (const y of [-0.85, 0.85]) { const p = add(rp(y, 0.86), mul(rn, 0.05)); ob(HL, p, [0, 1, 0], re, rn, 0.12, 0.1, 0.1, PA.map(q => q * 0.85)); poly(HL, circle(0.03, 10).map(([a, b]) => add(p, add([0, a, 0], add(mul(re, b), mul(rn, 0.052))))), C(BLK), sub(p, rn)); }
+              for (const [z, w] of [[1.78, 0.5], [1.5, 0.46]]) { const y = -1.05; ob(HL, add(rp(y, z), mul(rn, 0.03)), [0, 1, 0], re, rn, w, 0.035, 0.06, STE.map(q => q * 0.55)); for (const q of [-1, 1]) { const p = add(rp(y + q * w * 0.3, z + 0.04), mul(rn, 0.05)); ring(HL, p, rn, 0.06, 0.012, C(STE, 0.6), 12); } }
+              stow('wood', () => { const p = add(rp(1.05, 1.62), mul(rn, 0.12)); ob(HL, p, [0, 1, 0], re, rn, 0.52, 0.42, 0.2, WOOD); ob(HL, add(p, mul(re, 0.08)), [0, 1, 0], re, rn, 0.53, 0.012, 0.205, WOOD.map(q => q * 0.7)); for (const q of [-1, 1]) ob(HL, add(rp(1.05 + q * 0.28, 1.62), mul(rn, 0.06)), [0, 1, 0], re, rn, 0.03, 0.46, 0.12, STE.map(c => c * 0.55)); ob(HL, add(rp(1.05, 1.4), mul(rn, 0.12)), [0, 1, 0], re, rn, 0.56, 0.03, 0.24, STE.map(c => c * 0.55)); });
+              for (const s of [-1, 1]) { const p = add(rp(s * 1.36, 1.84), mul(rn, 0.06)); ob(HL, p, [0, 1, 0], re, rn, 0.08, 0.22, 0.12, PA.map(q => q * 0.9)); poly(HL, circle(0.035, 10).map(([a, b]) => [p[0] + a, p[1] + s * 0.041, p[2] + 0.04 + b]), C(BLK), p); } }
+            // ---- TURRET (origin on the ring): the long Henschel turret. The plan at the bottom and at the roof: the flat front plate, the short
+            //      cheeks, the sides leaning in, the flat rear with its corners cut
+            const TZ0 = 0.03, TZ1 = 0.86, gz = 0.44, gx = 1.3, fx = lerp(1.38, 1.24, (gz - TZ0) / (TZ1 - TZ0)) - 0.02;
+            const B0 = [[1.38, -0.88], [0.62, -1.16], [-1.82, -1.16], [-2.0, -0.98], [-2.0, 0.98], [-1.82, 1.16], [0.62, 1.16], [1.38, 0.88]];
+            const B1 = [[1.24, -0.72], [0.56, -0.84], [-1.66, -0.84], [-1.82, -0.7], [-1.82, 0.7], [-1.66, 0.84], [0.56, 0.84], [1.24, 0.72]];
+            const tw = (i, t, h) => { const j = (i + 1) % 8, a = [lerp(B0[i][0], B0[j][0], t), lerp(B0[i][1], B0[j][1], t)], b = [lerp(B1[i][0], B1[j][0], t), lerp(B1[i][1], B1[j][1], t)]; return [lerp(a[0], b[0], h), lerp(a[1], b[1], h), lerp(TZ0, TZ1, h)]; };
+            const twN = i => { const p0 = tw(i, 0, 0), p1 = tw(i, 1, 0), p2 = tw(i, 0, 1); return nrm(crs(sub(p2, p0), sub(p1, p0))); };
+            for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; Q(TUR, [[B0[i][0], B0[i][1], TZ0], [B0[j][0], B0[j][1], TZ0], [B1[j][0], B1[j][1], TZ1], [B1[i][0], B1[i][1], TZ1]], null, [-0.3, 0, 0.4]); }
+            Q(TUR, B1.map(([x, y]) => [x, y, TZ1]), null, [-0.3, 0, 0]); Q(TUR, B0.map(([x, y]) => [x, y, TZ0]), DK, [-0.3, 0, 1]);
+            // the weld seams where the front plate meets the cheeks
+            for (const i of [0, 6]) { const a = tw(i, i === 0 ? 0 : 1, 0.02), b = tw(i, i === 0 ? 0 : 1, 0.98); tube(TUR, [[a, 0.014], [b, 0.014]], C(PA, 0.85)); }
+            // the Saukopf mantlet: the bell round the gun, the collar; the coax hole in it, the sight hole in the front plate (bell and collar elevate)
+            { const sd = 2.4, prof = [[fx, 0.37], [fx + 0.12, 0.36], [fx + 0.22, 0.32], [fx + 0.3, 0.25], [fx + 0.35, 0.19], [fx + 0.37, 0.165]];
+              for (let i = 0; i + 1 < prof.length; i++) cyl(TUR, [prof[i][0], 0, gz], 'x', prof[i + 1][0] - prof[i][0], prof[i][1], C(PA, 0.95 - i * 0.015), 30, sd, prof[i + 1][1], false);
+              cyl(TUR, [fx + 0.37, 0, gz], 'x', 0.02, 0.165, C(PA, 0.9), 30, sd, 0.165, true, C(PA, 0.86)); cyl(TUR, [fx + 0.39, 0, gz], 'x', 0.1, 0.15, C(PA, 0.93), 24, sd, 0.145, true, C(PA, 0.9)); ring(TUR, [fx + 0.4, 0, gz], ex, 0.15, 0.012, C(PA, 0.8), 22, sd);
+              const cp = [fx + 0.22 + 0.06, 0.24, gz + 0.06]; poly(TUR, circle(0.03, 12).map(([a, b]) => [cp[0] + 0.004, cp[1] + a, cp[2] + b]), C(BLK), [cp[0] - 0.3, cp[1], cp[2]], sd);
+              const sp = tw(7, 0.62, (gz + 0.22 - TZ0) / (TZ1 - TZ0)), n7 = twN(7); for (const [r, l, k] of [[0.07, 0.01, 0.85], [0.04, 0.018, 0.04]]) poly(TUR, circle(r, 14).map(([a, b]) => add(sp, add([0, a, 0], add([0, 0, b], mul(n7, l))))), C(k < 0.1 ? BLK : PA.map(q => q * k)), sub(sp, n7)); }
+            // the gun: the long two-part 8.8 cm KwK 43, thick at the breech end, the joint ring, the slim front tube
+            barrel([[1.78, 0.115], [2.3, 0.11], [2.36, 0.12], [2.42, 0.12], [2.46, 0.098], [3.9, 0.088], [3.95, 0.098], [4.02, 0.098], [4.06, 0.078], [5.92, 0.066], [5.96, 0.074]], 0, gz);
+            // the muzzle brake: rear collar, the body, two rounded windows through each side split by the baffle, the front cap with its chamfer
+            { const sd = 2, R = 0.118, x0 = 5.96, cy_ = (a, b, r0, r1, col = PA, n = 24) => cyl(TUR, [a, 0, gz], 'x', b - a, r0, C(col), n, sd, r1, true, C(col, 0.9));
+              cy_(x0, x0 + 0.1, 0.085, 0.09); cy_(x0 + 0.1, x0 + 0.13, 0.09, R); cy_(x0 + 0.13, x0 + 0.155, R, R); cy_(x0 + 0.335, x0 + 0.375, R, R); cy_(x0 + 0.555, x0 + 0.6, R, R); cy_(x0 + 0.6, x0 + 0.625, R, 0.1, PA.map(q => q * 0.92));
+              const win = [[x0 + 0.155, x0 + 0.335], [x0 + 0.375, x0 + 0.555]], Hm = R * 0.68;
+              for (const [a, b] of win) { const N = 10; for (let k = 0; k < N; k++) { const xa = lerp(a, b, k / N), xb = lerp(a, b, (k + 1) / N), xm = (xa + xb) / 2, de = Math.min(xm - a, b - xm), h = de >= Hm ? Hm : Math.sqrt(Math.max(0, Hm * Hm - (Hm - de) * (Hm - de))), th = Math.asin(Math.max(0.03, h) / R);
+                  for (const q of [-1, 1]) { const prof = []; for (let j = 0; j <= 8; j++) { const t = lerp(th, Math.PI - th, j / 8); prof.push([Math.cos(t) * R, q * Math.sin(t) * R]); } for (let j = 8; j >= 0; j--) { const t = lerp(th, Math.PI - th, j / 8); prof.push([Math.cos(t) * 0.075, q * Math.sin(t) * 0.075]); } prX(TUR, prof.map(([y, z]) => [y, gz + z]), xa, xb, PA.map(c => c * 0.97), sd); } }
+                cyl(TUR, [a, 0, gz], 'x', b - a, 0.06, C([0.07, 0.07, 0.07]), 10, sd); }
+              poly(TUR, circle(0.118, 20).map(([a, b]) => [x0 + 0.153, a, gz + b]), C([0.12, 0.12, 0.12]), [x0 + 0.2, 0, gz], sd); poly(TUR, circle(0.118, 20).map(([a, b]) => [x0 + 0.553, a, gz + b]), C([0.12, 0.12, 0.12]), [x0 + 0.6, 0, gz], sd);
+              poly(TUR, circle(0.058, 14).map(([a, b]) => [x0 + 0.626, a, gz + b]), C([0.01, 0.01, 0.01]), [x0, 0, gz], sd); }
+            // the cupola on the left in its bulge: the base drum down into the wall, seven hooded blocks, the lid on its arm; the AA ring and the
+            // MG 34 with its saddle drum and its stock (the roof MG)
+            const CX = -0.2, CY = -0.55;
+            { const z = TZ1; cyl(TUR, [CX, CY, z - 0.22], 'z', 0.24, 0.38, C(PA, 0.92), 30, 0, 0.36, false); ring(TUR, [CX, CY, z + 0.01], ez, 0.37, 0.016, C(PA, 0.8), 30);
+              cyl(TUR, [CX, CY, z + 0.02], 'z', 0.12, 0.31, C(PA, 0.84), 30, 0, 0.31, false); cyl(TUR, [CX, CY, z + 0.14], 'z', 0.03, 0.34, C(PA, 0.96), 30, 0, 0.33, true, C(PA, 1.0));
+              for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + 0.2, f = [Math.cos(a), Math.sin(a), 0], u = [-Math.sin(a), Math.cos(a), 0], o = [CX + f[0] * 0.31, CY + f[1] * 0.31, z + 0.08]; ob(TUR, add(o, mul(f, 0.025)), f, u, ez, 0.06, 0.16, 0.08, PA.map(q => q * 0.92)); ob(TUR, add(o, mul(f, 0.056)), f, u, ez, 0.004, 0.12, 0.045, GLS); ob(TUR, add(o, add(mul(f, 0.035), [0, 0, 0.05])), f, u, ez, 0.09, 0.18, 0.012, PA.map(q => q * 0.86)); }
+              const lc = [CX + 0.02, CY + 0.02, z + 0.17]; for (let i = 0; i < 4; i++) { const a0 = i / 4 * Math.PI / 2, a1 = (i + 1) / 4 * Math.PI / 2; cyl(TUR, [lc[0], lc[1], lc[2] + Math.sin(a0) * 0.05], 'z', (Math.sin(a1) - Math.sin(a0)) * 0.05, Math.cos(a0) * 0.22 + 0.001, C(PA, 0.98), 24, 0, Math.cos(a1) * 0.22 + 0.001, i === 3, C(PA, 1.04)); }
+              box(TUR, lc[0] - 0.03, lc[0] + 0.03, lc[1] - 0.02, lc[1] + 0.34, z + 0.21, z + 0.25, C(PA, 0.88)); box(TUR, lc[0] - 0.04, lc[0] + 0.04, lc[1] + 0.28, lc[1] + 0.36, z + 0.14, z + 0.25, C(PA, 0.85)); tube(TUR, [[[lc[0] - 0.05, lc[1] - 0.12, z + 0.225], 0.009], [[lc[0] - 0.05, lc[1] - 0.12, z + 0.26], 0.009], [[lc[0] + 0.05, lc[1] - 0.12, z + 0.26], 0.009], [[lc[0] + 0.05, lc[1] - 0.12, z + 0.225], 0.009]], C(STE, 0.7));
+              const P_ = []; for (let k = 0; k <= 30; k++) { const a = k / 30 * TAU; P_.push([[CX + Math.cos(a) * 0.42, CY + Math.sin(a) * 0.42, z + 0.25], 0.013]); } tube(TUR, P_, C(PA, 0.85)); for (const a of [0.5, 2.1, 3.7, 5.3]) tube(TUR, [[[CX + Math.cos(a) * 0.33, CY + Math.sin(a) * 0.33, z + 0.15], 0.01], [[CX + Math.cos(a) * 0.42, CY + Math.sin(a) * 0.42, z + 0.25], 0.01]], C(PA, 0.8));
+              const px0 = CX + 0.42, py0 = CY, zp = z + 0.37, K = 2.75, MG = [0.07, 0.07, 0.075], STK = [0.55, 0.3, 0.14];
+              box(TUR, px0 - 0.04, px0 + 0.04, py0 - 0.04, py0 + 0.04, z + 0.24, zp - 0.05, C(MG), null, K); box(TUR, px0 - 0.08, px0 + 0.08, py0 - 0.05, py0 + 0.05, zp - 0.07, zp - 0.04, C(MG), null, K);
+              box(TUR, px0 - 0.2, px0 + 0.14, py0 - 0.035, py0 + 0.035, zp - 0.045, zp + 0.045, C(MG), null, K); cyl(TUR, [px0 + 0.14, py0, zp], 'x', 0.4, 0.028, C(MG), 10, K, 0.028, true, C(MG));
+              for (let k = 0; k < 6; k++) poly(TUR, circle(0.012, 6).map(([a, b]) => [px0 + 0.2 + k * 0.055 + a, py0 + 0.029, zp + b]), C(BLK), [px0 + 0.2 + k * 0.055, py0, zp], K);
+              cyl(TUR, [px0 + 0.54, py0, zp], 'x', 0.1, 0.012, C(MG), 6, K, 0.012, true, C(BLK)); cyl(TUR, [px0 + 0.63, py0, zp], 'x', 0.04, 0.022, C(MG), 8, K, 0.024, true, C(BLK));
+              for (const q of [-1, 1]) cyl(TUR, [px0 - 0.02, py0 + q * 0.09, zp - 0.02], 'x', 0.1, 0.06, C(MG), 14, K, 0.06, true, C(MG.map(c => c * 1.3)));
+              box(TUR, px0 - 0.36, px0 - 0.2, py0 - 0.02, py0 + 0.02, zp - 0.1, zp + 0.02, C(STK), null, K); box(TUR, px0 - 0.2, px0 - 0.15, py0 - 0.015, py0 + 0.015, zp - 0.13, zp - 0.04, C(MG), null, K);
+              roofG = { x: px0, y: py0, z: zp, L: 0.9 }; }
+            // the roof: the loader's hatch behind on the right, the close-defence port, the vent, the loader's periscope, the lifting sockets
+            { const x = -0.95, y = 0.42, z = TZ1; box(TUR, x - 0.33, x + 0.33, y - 0.26, y + 0.26, z, z + 0.03, C(PA, 0.84)); box(TUR, x - 0.3, x + 0.3, y - 0.23, y + 0.23, z + 0.03, z + 0.05, C(PA, 0.98), C(PA, 1.03)); box(TUR, x - 0.05, x + 0.05, y - 0.15, y + 0.15, z + 0.05, z + 0.07, C(PA, 0.85));
+              for (const dy of [-0.15, 0.15]) cyl(TUR, [x + 0.3, y + dy - 0.05, z + 0.04], 'y', 0.1, 0.025, C(PA, 0.8), 8); }
+            { const c = [-0.15, 0.32, TZ1]; cyl(TUR, c, 'z', 0.06, 0.13, C(PA, 0.9), 20, 0, 0.12, true, C(PA, 0.98)); ring(TUR, [c[0], c[1], TZ1 + 0.06], ez, 0.08, 0.01, C(PA, 0.8), 16); poly(TUR, circle(0.03, 10).map(([a, b]) => [c[0] + a, c[1] + b, TZ1 + 0.062]), C(BLK), [c[0], c[1], 0]); }
+            cyl(TUR, [0.55, 0.05, TZ1], 'z', 0.04, 0.12, C(PA, 0.75), 16, 0, 0.12, false); cyl(TUR, [0.55, 0.05, TZ1 + 0.04], 'z', 0.025, 0.14, C(PA, 0.96), 20, 0, 0.135, true, C(PA, 1.02));
+            box(TUR, 0.62, 0.76, 0.42, 0.58, TZ1, TZ1 + 0.08, C(PA, 0.9), C(PA, 0.96)); box(TUR, 0.76, 0.763, 0.45, 0.55, TZ1 + 0.02, TZ1 + 0.06, C(GLS));
+            for (const [x, y] of [[0.9, -0.45], [0.9, 0.4], [-1.45, 0.0]]) { cyl(TUR, [x, y, TZ1], 'z', 0.03, 0.05, C(PA, 0.85), 10, 0, 0.045, true); cyl(TUR, [x, y, TZ1 + 0.03], 'z', 0.035, 0.022, C(PA, 0.8), 8, 0, 0.022, true); cyl(TUR, [x, y, TZ1 + 0.065], 'z', 0.02, 0.04, C(PA, 0.85), 10, 0, 0.035, true); }
+            // the rear: the escape hatch with its hinges and its round pistol port
+            { const n = twN(4), u = [0, 1, 0], c = tw(4, 0.5, 0.5), up = nrm(sub(tw(4, 0.5, 1), tw(4, 0.5, 0)));
+              for (const [w, h, l, k] of [[0.36, 0.33, 0.008, 0.86], [0.33, 0.3, 0.03, 0.98]]) poly(TUR, [[-w, -h], [w, -h], [w, h], [-w, h]].map(([a, b]) => add(c, add(mul(u, a), add(mul(up, b), mul(n, l))))), C(PA, k), sub(c, n));
+              for (const [r, l, k] of [[0.075, 0.036, 0.85], [0.03, 0.04, 0.04]]) poly(TUR, circle(r, 14).map(([a, b]) => add(c, add(mul(u, a), add(mul(up, b - 0.05), mul(n, l))))), C(k < 0.1 ? BLK : PA.map(q => q * k)), sub(c, n));
+              for (const b of [-0.2, 0.2]) ob(TUR, add(c, add(mul(up, b), add(mul(u, -0.34), mul(n, 0.04)))), u, up, n, 0.08, 0.07, 0.05, PA.map(q => q * 0.85));
+              ob(TUR, add(c, add(mul(up, 0.18), mul(n, 0.05))), u, up, n, 0.16, 0.02, 0.035, PA.map(q => q * 0.85)); }
+            // the hooks down both sides for spare links (none carried), and the crosses
+            for (const i of [1, 5]) { const n = twN(i), j = i === 1; for (const t of [0.18, 0.4, 0.62, 0.84]) { const p = tw(i, t, 0.85); ob(TUR, add(p, mul(n, 0.03)), ez, ex, n, 0.06, 0.02, 0.05, PA.map(q => q * 0.82)); ob(TUR, add(p, add(mul(n, 0.055), [0, 0, -0.03])), ez, ex, n, 0.04, 0.02, 0.012, PA.map(q => q * 0.82)); }
+              const e1 = nrm(sub(tw(i, 1, 0.5), tw(i, 0, 0.5))), e2 = nrm(sub(tw(i, 0.5, 1), tw(i, 0.5, 0))); cross(TUR, tw(i, j ? 0.82 : 0.18, 0.62), e1, e2, n, 0.13, 0.005); }
+            coax = [fx + 0.3, 0.24, gz + 0.06]; this._bow = gp(0.38, 0.55).map((q, k) => q + gn[k] * 0.2);
+            this._ww2 = { H: ZR, gz, gx, gy: 0, gr: 0.06, ge: 6.585, c: PA };
           } else
           if (d.id === 't90a') {
             // ---- (1.71) T-90A, rebuilt from nothing off the user's twenty-three views (one Sketchfab model). HULL: the T-72 chassis: six dual
@@ -22858,6 +23089,7 @@ const Tank3D = {
     const port3 = d.handThrow ? null : W3Case.stamp(d, groups, (this._ww2 && G.ww2 && this._ww2.c) || tcol);
     if (G.ww2 && d.id !== 'btr80' && d.id !== 'it_r3' && typeof WheelMount !== 'undefined') try { WheelMount.build(groups, WLIST, cyl, poly, C); } catch (e) { console.error(e); }
     if (typeof FloatFix !== 'undefined' && !window.NOFLOAT) try { const ff = FloatFix.run(groups, d.id); if (ff.roof && roofG) { roofG.x += ff.roof[0]; roofG.y += ff.roof[1]; roofG.z += ff.roof[2]; } } catch (e) { console.error(e); }
+    if (typeof FenderLift !== 'undefined' && !window.NOFENDER) try { FenderLift.run(groups, d.id); } catch (e) { console.error(e); }
     const bow = this._bow; this._bow = null; const bow2 = this._bow2; this._bow2 = null;
     { let any = false; const tt = groups.tur; for (let i = 12; i < tt.length; i += 13) if (tt[i] >= 2.6 && tt[i] < 2.8) { any = true; break; } if (!any) roofG = null; }
     const aux3 = this._aux; this._aux = null; const cmd3 = typeof CmdrUp !== 'undefined' ? CmdrUp.spot(d, groups) : null; const M = { aux: aux3, cmdr: cmd3, z0: W3Perf.z0, port: port3, roof: roofG, coax, bow, bow2, H: U && d.tx >= ux0 + (U.rs || 0) && d.tx <= ux1 - (U.fs || 0) ? Htop : H, buf: {}, tur, col: hcol, tcol };
@@ -23341,7 +23573,7 @@ const HUD = {
       for (const m of v.mods) { if (m.kind === 'trackL' || m.kind === 'trackR') continue; const st = m.kind === 'ammo' ? (m.empty ? 'spent' : m.hp <= 0 ? 'destroyed' : null) : m.hp <= 0 ? 'destroyed' : m.hp < m.max * 0.6 ? 'damaged' : null; if (!st) continue; const k = MOD_INFO[m.kind].name + ' ' + st; if (seen.has(k)) continue; seen.add(k); bad.push([MOD_INFO[m.kind].name, st]); }
       const txt = bad.length ? bad.slice(0, 4).map(([n, st]) => `${n} ${st === 'destroyed' ? '✕' : st === 'spent' ? '(empty)' : '!'}`).join(' · ') + (bad.length > 4 ? ` +${bad.length - 4}` : '') : 'All components working';
       if (d.jugg && v.mini && v.structMax) { const live = v.mini.filter(m => !m.dead).length, gunsOut = v.mini.filter(m => !m.dead && (m.brk || m.jamT > 0)).length, st = Math.round(clamp(v.structHP / v.structMax, 0, 1) * 100); this.text(c, `Structure ${st}% · turrets ${live}/${v.mini.length}${gunsOut ? ` (${gunsOut} gun${gunsOut > 1 ? 's' : ''} out)` : ''}`, x + 10, y + 146, st < 50 || live < v.mini.length ? '#ffb35c' : 'rgba(159,209,138,0.75)', 10, 'left', 600); } // (1.56)
-      this.text(c, txt, x + 10, y + 158, bad.length ? '#ffb35c' : 'rgba(159,209,138,0.75)', 10, 'left', 600); }
+      this.text(c, txt, x + 10, y + 158, bad.length ? '#ffb35c' : 'rgba(159,209,138,0.75)', 10, 'left', 600); this.text(c, `[${Binds.key('KeyV')}] Mark enemy`, x + w - 10, y + 158, 'rgba(214,228,238,0.55)', 10, 'right', 600); }
     // status lines
     let ty = y + 180;
     const spd = Math.round(v.speedKmh());
@@ -34859,7 +35091,7 @@ window.addEventListener('load', () => {
   }
   // every game mode (the tank tester is a single-player mode only)
   try { GM_ORDER.length = 0; for (const k of Object.keys(GAME_MODES)) if (k !== 'test') GM_ORDER.push(k); } catch (e) { }
-  if (typeof Servers !== 'undefined') Servers.modes = function () { return Object.keys(GAME_MODES).filter(k => k !== 'test'); };
+  if (typeof Servers !== 'undefined') Servers.modes = function () { return Object.keys(GAME_MODES).filter(k => k !== 'test' && !GAME_MODES[k].soon); };
   // ---- the battlefield card and the game modes
   Lobby.renderMaps = function (S, host) {
     const box = $$('lbMaps'), cur = S.settings.map || 'random', edit = host && !S.inBattle;
@@ -36508,11 +36740,12 @@ window.addEventListener('load', () => {
         if (d.turret && !d.arcs && c.aim !== undefined && v.traverseRate) { let aim = c.aim; if (c.aim3 && c.ax !== undefined && !(c.sdir && Math.hypot(c.sdir[0], c.sdir[1]) > 1e-4)) { const tX = P.x + Math.cos(P.a) * (d.tx || 0), tY = P.y + Math.sin(P.a) * (d.tx || 0), a2 = Math.atan2(c.ay - tY, c.ax - tX); if (Number.isFinite(a2)) aim = a2; } const rate = v.traverseRate(), want = angDiff(P.a + P.ta, aim); P.ta = angNorm(P.ta + clamp(want, -rate * dt, rate * dt)); }
         // a new update from the host: where the tank is there now, carried forward by the time it took to arrive
         if (L.T !== P.T) { P.T = L.T; const lead = clamp(NetPing.rtt / 2000 + 0.04, 0, 0.35), S = { x: L.x + Math.cos(L.a) * L.vel * lead, y: L.y + Math.sin(L.a) * L.vel * lead, a: L.a + L.av * lead }, ex = S.x - P.x, ey = S.y - P.y, e = Math.hypot(ex, ey);
-          P.bad = e > 2.2 ? P.bad + 1 : 0; if (P.bad >= 4) P.off = 2.5; P.blk = Math.abs(L.vel) < 0.4 && Math.abs(P.vel) > 1.5 ? (P.blk || 0) + 1 : 0; if (P.blk >= 2) P.off = Math.max(P.off, 0.6); // stopped there (a wall, a wreck, a hedge): stop here too // the host is moving us (a landing craft, a collision): follow it for a moment
-          if (e > 6 || P.off > 0) { P.x = S.x; P.y = S.y; P.a = S.a; P.vel = L.vel; P.av = L.av; }
+          P.bad = e > 2.2 + Math.abs(L.vel) * 0.12 ? P.bad + 1 : 0; /* (1.80) at speed a little more drift is normal: the guest no longer drops to the host's (laggy) copy of its own tank every time it drives fast */ if (P.bad >= 4) P.off = 2.5; P.blk = Math.abs(L.vel) < 0.4 && Math.abs(P.vel) > 1.5 ? (P.blk || 0) + 1 : 0; if (P.blk >= 2) P.off = Math.max(P.off, 0.6); // stopped there (a wall, a wreck, a hedge): stop here too // the host is moving us (a landing craft, a collision): follow it for a moment
+          if (e > 6 || P.off > 0) { P.ta = angNorm(P.ta - angDiff(P.a, S.a)); P.x = S.x; P.y = S.y; P.a = S.a; P.vel = L.vel; P.av = L.av; }
           else { const k = (c.throttle || c.steer) ? 0.35 : 0.6; P.cx = ex * k; P.cy = ey * k; P.ca = angDiff(P.a, S.a) * k; P.vel += (L.vel - P.vel) * 0.5; P.av += (L.av - P.av) * 0.5; } // (1.65) the correction is eased in over the next few frames rather than jumped in one go: no hull (and so turret) twitch each update
-          if (!d.turret || d.arcs) P.ta = L.ta; else { const big = Math.abs(angDiff(P.ta, L.ta)) > 0.6; P.taBad = big ? (P.taBad || 0) + (P.taT0 ? L.T - P.taT0 : 0) : 0; P.taT0 = L.T; if (P.taBad > NetPing.rtt / 1000 + 0.9) { P.ta = L.ta; P.taBad = 0; } } } // the host's turret is a ping behind ours: put ours back on it only if they stay far apart for longer than that
-        if (P.cx || P.cy || P.ca) { const f = Math.min(1, dt * 9); P.x += P.cx * f; P.y += P.cy * f; P.a = angNorm(P.a + P.ca * f); P.cx *= 1 - f; P.cy *= 1 - f; P.ca *= 1 - f; if (Math.abs(P.cx) + Math.abs(P.cy) < 1e-3 && Math.abs(P.ca) < 1e-4) P.cx = P.cy = P.ca = 0; }
+          if (!d.turret || d.arcs) P.ta = L.ta; else { const big = Math.abs(angDiff(P.ta, L.ta)) > 0.6; P.taBad = big ? (P.taBad || 0) + (P.taT0 ? L.T - P.taT0 : 0) : 0; P.taT0 = L.T; if (P.taBad > NetPing.rtt / 1000 + 1.2) { P.tc = angDiff(P.ta, L.ta); P.taBad = 0; } } } // the host's turret is a ping behind ours: put ours back on it only if they stay far apart for longer than that
+        if (P.cx || P.cy || P.ca) { const f = Math.min(1, dt * 9); P.x += P.cx * f; P.y += P.cy * f; P.a = angNorm(P.a + P.ca * f); if (d.turret && !d.arcs) P.ta = angNorm(P.ta - P.ca * f); P.cx *= 1 - f; P.cy *= 1 - f; P.ca *= 1 - f; if (Math.abs(P.cx) + Math.abs(P.cy) < 1e-3 && Math.abs(P.ca) < 1e-4) P.cx = P.cy = P.ca = 0; }
+        if (P.tc) { const f = Math.min(1, dt * 6), s = P.tc * f; P.ta = angNorm(P.ta + s); P.tc -= s; if (Math.abs(P.tc) < 1e-3) P.tc = 0; }
         v.x = P.x; v.y = P.y; v.ang = P.a; v.vel = P.vel; v.angVel = P.av; v.turretAng = P.ta;
         // (1.65) the gun's elevation is laid here too, at once, instead of waiting for the host's copy to come back a ping later
         try { if (d.turret && !v.turretOff && (c.aim3 || c.aimDist > 0)) {
@@ -36882,13 +37115,20 @@ window.addEventListener('load', () => {
         W3.fxZ = z; FX.add('fire', x + c * 0.4, y + s * 0.4, { r: 0.35 + cal / 120, life: 0.05, add: true, vx: c * 12, vy: s * 12 }); if (Math.random() < 0.5) FX.add('smoke', x + c * 0.6, y + s * 0.6, { vx: c * rnd(2, 5), vy: s * rnd(2, 5), r: 0.35 + cal / 140, gr: 0.9, life: rnd(0.8, 1.4), a: 0.32, wind: 1 }); W3.fxZ = save; return r; }
       const k = clamp(cal / 90, 0.6, 1.6);
       W3.fxZ = z;
-      // the fireball and the jets from the brake
-      for (let i = 0; i < 5; i++) { const f = rnd(0.6, 3.2) * k; FX.add('fire', x + c * f, y + s * f, { r: rnd(0.8, 1.5) * k, life: rnd(0.07, 0.14), add: true, vx: c * rnd(10, 26), vy: s * rnd(10, 26), vz: rnd(-1, 2) }); }
-      FX.add('glow', x + c * 1.5 * k, y + s * 1.5 * k, { r: 2.6 * k, life: 0.09, add: true });
-      for (const side of [-1, 1]) for (let i = 0; i < 2; i++) FX.add('fire', x - s * side * 0.6, y + c * side * 0.6, { r: rnd(0.5, 0.9) * k, life: rnd(0.06, 0.1), add: true, vx: -s * side * rnd(12, 22) + c * 4, vy: c * side * rnd(12, 22) + s * 4 });
-      // the cloud: rolling out forward and sideways from the muzzle, grey with the brown of the propellant, hanging a while
-      for (let i = 0; i < 17; i++) { const f = rnd(0.5, 4.2) * k, aa = a + gauss() * 0.55, sp = rnd(3, 16) * (1 - f / (7 * k)), sd = (Math.random() - 0.5) * 2; W3.fxZ = z + rnd(-0.3, 0.6) * k; FX.add('smoke', x + c * f - s * sd * k, y + s * f + c * sd * k, { vx: Math.cos(aa) * sp, vy: Math.sin(aa) * sp, vz: rnd(0, 1.2), r: rnd(0.9, 1.6) * k, gr: rnd(1.4, 2.5), life: rnd(3, 5.8), a: rnd(0.42, 0.6), drag: 0.55, wind: 1, c3: Math.random() < 0.45 ? [0.38, 0.34, 0.28] : [0.5, 0.49, 0.47] }); }
-      for (const side of [-1, 1]) for (let i = 0; i < 3; i++) { W3.fxZ = z; FX.add('smoke', x, y, { vx: -s * side * rnd(5, 11) + c * rnd(1, 4), vy: c * side * rnd(5, 11) + s * rnd(1, 4), r: rnd(0.8, 1.3) * k, gr: 2.2, life: rnd(2.5, 4.5), a: 0.5, drag: 0.6, wind: 1 }); }
+      // (1.79) the blast bursts out of the bore: a white-hot core at the muzzle, then a fireball pushed out along the gun that swells and
+      //      slows as it goes, lasting a little longer than before; the smoke shot out of the bore with it and rolling on. Where the gun has a
+      //      muzzle brake, fire and smoke jet sideways out of each of its ports (two chambers, two pairs of jets), and less goes straight on.
+      const brk = MuzFX.ports(v), ce = Math.cos(v.gunElev || 0), sz = Math.sin(v.gunElev || 0), fwd = brk.length ? 0.7 : 1;
+      W3.fxZ = z; FX.add('flash', x + c * 0.3 * k, y + s * 0.3 * k, { r: 1.1 * k, life: 0.12, add: true });
+      FX.add('glow', x + c * 1.2 * k, y + s * 1.2 * k, { r: 3.0 * k, life: 0.2, add: true });
+      for (let i = 0; i < 11; i++) { const t = i / 10, f = (0.15 + t * 2.4 * fwd) * k, sp = rnd(16, 30) * (1 - t * 0.55) * fwd, sd = gauss() * 0.12; W3.fxZ = z + sz * f;
+        FX.add('fire', x + c * f - s * sd * f, y + s * f + c * sd * f, { r: (0.3 + t * 1.2) * k * rnd(0.85, 1.15), gr: (2.4 - t * 1.4) * k, life: rnd(0.15, 0.27) * (1 - t * 0.25), add: true, drag: 0.04, vx: (c - s * sd) * sp * ce, vy: (s + c * sd) * sp * ce, vz: sz * sp }); }
+      brk.forEach((back, j) => { const px = x - c * back, py = y - s * back, n = j === brk.length - 1 ? 4 : 3; W3.fxZ = z - sz * back;
+        for (const side of [-1, 1]) { for (let i = 0; i < n; i++) { const sp = rnd(14, 26), fw = rnd(0.5, 2.5); FX.add('fire', px - s * side * 0.15, py + c * side * 0.15, { r: rnd(0.35, 0.7) * k, gr: 2.2 * k, life: rnd(0.12, 0.22), add: true, drag: 0.03, vx: -s * side * sp + c * fw, vy: c * side * sp + s * fw }); }
+          for (let i = 0; i < 3; i++) FX.add('smoke', px - s * side * 0.2, py + c * side * 0.2, { vx: -s * side * rnd(7, 15) + c * rnd(0.5, 3), vy: c * side * rnd(7, 15) + s * rnd(0.5, 3), vz: rnd(0, 1), r: rnd(0.5, 0.9) * k, gr: rnd(1.8, 2.6), life: rnd(2.6, 4.6), a: 0.52, drag: 0.45, wind: 1, c3: Math.random() < 0.4 ? [0.4, 0.36, 0.3] : [0.52, 0.51, 0.49] }); } });
+      // the cloud: shot out of the bore with the fireball and rolling on forward, grey with the brown of the propellant, hanging a while
+      for (let i = 0; i < 17; i++) { const t = Math.random(), f = (0.2 + t * 1.6) * k, aa = a + gauss() * (0.18 + t * 0.4), sp = rnd(8, 24) * (1 - t * 0.5) * fwd + 2, sd = (Math.random() - 0.5) * 0.6; W3.fxZ = z + sz * f + rnd(-0.15, 0.3) * k;
+        FX.add('smoke', x + c * f - s * sd * k, y + s * f + c * sd * k, { vx: Math.cos(aa) * sp * ce, vy: Math.sin(aa) * sp * ce, vz: sz * sp * 0.6 + rnd(0, 1), r: rnd(0.6, 1.1) * k * (0.6 + t * 0.6), gr: rnd(1.6, 2.8), life: rnd(3, 5.8), a: rnd(0.42, 0.6), drag: 0.38, wind: 1, c3: Math.random() < 0.45 ? [0.38, 0.34, 0.28] : [0.5, 0.49, 0.47] }); }
       // the dust ring under the muzzle
       W3.fxZ = gz + 0.3; for (let i = 0; i < 10; i++) { const q = rnd(TAU), sp = rnd(4, 11) * k; FX.add('dust', x - c * 1.5 + Math.cos(q), y - s * 1.5 + Math.sin(q), { vx: Math.cos(q) * sp, vy: Math.sin(q) * sp, r: rnd(0.9, 1.6) * k, gr: 2, life: rnd(1.8, 3.2), a: 0.38, drag: 0.7, wind: 0.6 }); }
       W3.fxZ = save;
@@ -37222,7 +37462,7 @@ const Bore3 = {
     const dark = i => A[i + 8] < 0.1 && A[i + 9] < 0.1 && A[i + 10] < 0.1 && A[i + 11] < 0.5;
     // the muzzle brake's chambers: stations near the muzzle much fatter than the barrel
     const ch = []; { let cur = null; for (const [x, r] of st) { if (x < mx - 0.8) continue; if (r > rbar * 1.25) { if (!cur) cur = { x0: x, x1: x, r }; cur.x1 = x; cur.r = Math.max(cur.r, r); } else if (cur) { ch.push(cur); cur = null; } } if (cur) ch.push(cur); }
-    const brake = d.ownBrake ? [] : ch.filter(c => c.x1 - c.x0 > 0.035); // (1.51: a model that builds its own open brake keeps it as drawn)
+    d._brk = ch.filter(c => c.x1 - c.x0 > 0.035).map(c => +(mx - (c.x0 + c.x1) / 2).toFixed(3)); const brake = d.ownBrake ? [] : ch.filter(c => c.x1 - c.x0 > 0.035); // (1.51: a model that builds its own open brake keeps it as drawn)
     const lastC = brake[brake.length - 1], tailX = lastC && lastC.x1 > mx - 0.1 && lastC.x1 < mx - 0.004 ? lastC.x1 + 0.004 : null; // a thin lip of barrel in front of the last chamber goes: the front baffle is the muzzle
     // take away the black disc on the muzzle, and on a brake its painted-on black ports and its closed chamber walls
     let faceDet = 0; const keep = []; for (let i = 0; i + 3 * S <= A.length; i += 3 * S) {
@@ -37230,7 +37470,7 @@ const Bore3 = {
       if (g && dark(i) && dark(i + S) && dark(i + 2 * S) && A[i] > mx - 0.02 && A[i + S] > mx - 0.02 && A[i + 2 * S] > mx - 0.02 && A[i + 5] > 0.8 && Math.min(rad(i), rad(i + S), rad(i + 2 * S)) < rb * 0.6) drop = true; // only the disc over the bore: the Sturmtiger's ring of 31 vent holes stays
       if (g && tailX !== null && A[i] > tailX && A[i + S] > tailX && A[i + 2 * S] > tailX) drop = true;
       if (g && !drop) for (const c of brake) { let inside = true, fat = false; for (let k = 0; k < 3; k++) { const j = i + k * S; if (A[j] < c.x0 - 0.045 || A[j] > c.x1 + 0.045) inside = false; if (rad(j) > rbar * 1.12) fat = true; } if (inside && (fat || (dark(i) && dark(i + S) && dark(i + 2 * S)))) { drop = true; break; } }
-      if (!drop && g && dark(i) && A[i] > mx - 0.02 && A[i + 5] > 0.8) faceDet++;
+      if (!drop && g && dark(i) && A[i] > mx - 0.02 && A[i + 5] > 0.8 && Math.min(rad(i), rad(i + S), rad(i + 2 * S)) > rb * 1.25) faceDet++; // (1.80) only dark detail out on the face counts (the Sturmtiger's vent holes): a dark ring hugging the bore is just the model's own bore, and the steel face still goes on
       if (!drop) for (let k = 0; k < 3 * S; k++) keep.push(A[i + k]);
     }
     A.length = 0; for (let i = 0; i < keep.length; i++) A.push(keep[i]);
@@ -37247,13 +37487,25 @@ const Bore3 = {
     // the muzzle face: the wall's thickness, then the rifled bore going back into the dark
     const xf = mx + 0.0015, faceR = brake.length && brake[brake.length - 1].x1 > mx - 0.1 ? 0 : faceDet > 6 ? 0 : rOut; // a muzzle face that has its own detail (the Sturmtiger's vent holes) keeps it
     if (faceR > rb) for (let k = 0; k < N; k++) { const w0 = k / N * TAU, w1 = (k + 1) / N * TAU; quad(at(xf, rb, w0), at(xf, faceR, w0), at(xf, faceR, w1), at(xf, rb, w1), [1, 0, 0], col); }
-    const x0 = brake.length ? Math.min(mx, brake[0].x0) : mx, L = Math.min(0.9, 0.25 + rb * 14), G = Math.max(8, Math.min(24, Math.round((d.cal || 75) / 6))), segs = 6, twist = 0.9, LAND = [0.3, 0.29, 0.27, 0], GROOVE = [0.13, 0.125, 0.12, 0];
+    const x0 = brake.length ? Math.min(mx, brake[0].x0) : mx, L = Math.min(0.9, 0.25 + rb * 14), G = Math.max(8, Math.min(24, Math.round((d.cal || 75) / 6))), segs = 6;
+    // (1.80) smoothbores (the 115/120/125 mm guns from the T-62 on, all but the British) get a plain polished bore, no lands and grooves
+    const smooth = d.smooth || /smoothbore/i.test(d.desc || '') || ([115, 120, 125].includes(d.cal) && (d.year || 0) >= 1960 && d.nation !== 'uk'), twist = smooth ? 0 : 0.9, LAND = smooth ? [0.22, 0.215, 0.2, 0] : [0.3, 0.29, 0.27, 0], GROOVE = smooth ? [0.2, 0.195, 0.185, 0] : [0.13, 0.125, 0.12, 0];
+    // (1.80) the barrel is solid steel round the bore: where the brake's chambers start, a steel face closes the barrel's end from the bore out to
+    //      its skin, so looking in through the brake's front hole or its side ports you never see down the hollow tube to the turret
+    if (brake.length) { const rw = Math.max(rb * 1.05, rbar * 0.995); for (let k = 0; k < N; k++) { const w0 = k / N * TAU, w1 = (k + 1) / N * TAU; quad(at(x0 + 0.001, rb, w0), at(x0 + 0.001, rw, w0), at(x0 + 0.001, rw, w1), at(x0 + 0.001, rb, w1), [1, 0, 0], col); } }
     for (let s = 0; s < segs; s++) {
       const xa = x0 - L * s / segs, xb = x0 - L * (s + 1) / segs, fa = 1 - 0.85 * s / segs, fb = 1 - 0.85 * (s + 1) / segs;
-      for (let k = 0; k < G * 2; k++) { const w0 = k / (G * 2) * TAU, w1 = (k + 1) / (G * 2) * TAU, ta = twist * s / segs, tb = twist * (s + 1) / segs, c0 = k % 2 ? LAND : GROOVE, cc = [c0[0] * (fa + fb) / 2, c0[1] * (fa + fb) / 2, c0[2] * (fa + fb) / 2, 0], rr = k % 2 ? rb * 0.985 : rb, nn = [0, -Math.cos((w0 + w1) / 2), -Math.sin((w0 + w1) / 2)];
-        quad(at(xa, rr, w0 + ta), at(xb, rr, w0 + tb), at(xb, rr, w1 + tb), at(xa, rr, w1 + ta), nn, cc); }
+      for (let k = 0; k < G * 2; k++) { const w0 = k / (G * 2) * TAU, w1 = (k + 1) / (G * 2) * TAU, ta = twist * s / segs, tb = twist * (s + 1) / segs, c0 = k % 2 ? LAND : GROOVE, cc = [c0[0] * (fa + fb) / 2, c0[1] * (fa + fb) / 2, c0[2] * (fa + fb) / 2, 0], rr = k % 2 && !smooth ? rb * 0.985 : rb, nn = [0, -Math.cos((w0 + w1) / 2), -Math.sin((w0 + w1) / 2)];
+        quad(at(xa, rr, w0 + ta), at(xb, rr, w0 + tb), at(xb, rr, w1 + tb), at(xa, rr, w1 + ta), nn, cc);
+        // (1.80) the step between a land and a groove: without it there was a hairline slit at every edge, light showing through the bore wall
+        if (!smooth) quad(at(xa, rb * 0.985, w0 + ta), at(xb, rb * 0.985, w0 + tb), at(xb, rb, w0 + tb), at(xa, rb, w0 + ta), [0, -Math.sin(w0), Math.cos(w0)], GROOVE); }
+      // (1.80) a sleeve of steel just outside the bore wall, closed at both ends, so the bore is cut into a solid barrel rather than hung in a hollow one
+      for (let k = 0; k < N; k++) { const w0 = k / N * TAU, w1 = (k + 1) / N * TAU, nn = [0, Math.cos((w0 + w1) / 2), Math.sin((w0 + w1) / 2)]; quad(at(xa, rb * 1.03, w0), at(xb, rb * 1.03, w0), at(xb, rb * 1.03, w1), at(xa, rb * 1.03, w1), nn, stl); }
     }
-    { const xe = x0 - L; for (let k = 0; k < N; k++) { const w0 = k / N * TAU, w1 = (k + 1) / N * TAU; tri(A, [xe, gy, gz], at(xe, rb, w0), at(xe, rb, w1), [1, 0, 0], [0.01, 0.01, 0.01, 0]); } }
+    // the back of the bore: a black plug filling the whole barrel there (1.80: it used to be only as wide as the bore, so round it the hollow
+    // tube showed through to the turret). It sits inside the barrel's skin, so from outside only its middle, seen down the bore, shows
+    { const xe = x0 - L; let rp = rbar; for (const [x, r] of st) if (x >= xe - 0.03 && x <= x0) rp = Math.min(rp, r); rp = Math.max(rb, rp * 0.97);
+      for (let k = 0; k < N; k++) { const w0 = k / N * TAU, w1 = (k + 1) / N * TAU; tri(A, [xe, gy, gz], at(xe, rp, w0), at(xe, rp, w1), [1, 0, 0], [0.01, 0.01, 0.01, 0]); } }
   },
 };
 
@@ -37986,7 +38238,7 @@ const Net = {
       NET.ev = [];
     }
     this.snapT += dt;
-    if (this.snapT < 1 / SNAP_HZ) return;
+    if (this.snapT < 1 / (typeof NetTune !== 'undefined' ? NetTune.hz() : SNAP_HZ)) return;
     this.snapT = 0;
     const view = [0, 1].map(team => B.vehicles.filter(v => v.alive && !v.hidden).map(v => {
       const fl = (v.fire ? 1 : 0) | (v.mod('trackL').hp <= 0 ? 2 : 0) | (v.mod('trackR').hp <= 0 ? 4 : 0) | (v.def.turret && (v.mod('barrel').hp <= 0 || v.modDamaged('barrel')) ? 8 : 0) | (v.team === team || v.seenBy[team] ? 16 : 0) | (v.ctrl.throttle ? 32 : 0) | (v.repairT > 0 ? 64 : 0) | (v.inWoods && v.woodsVis && v.woodsVis[team] ? 128 : 0);
@@ -40212,7 +40464,7 @@ delete MG_SPECS.bt42;
 // ================================================================ 1.70
 // ---------------------------------------------------------------- a gun going off lights its surroundings for a moment; in fog the air round
 // the muzzle glows with it and the fireball itself is drawn deeper orange and more solid so it still stands out against the grey
-{ const L = [], A = new Float32Array(16), LIFE = 0.13; let key = -1, out = { n: 0, a: A, f: 0 };
+{ const L = [], A = new Float32Array(16), LIFE = 0.2; let key = -1, out = { n: 0, a: A, f: 0 };
   W3.fogAmt = () => { const S = W3.sky; if (!S) return 0; let vw = 1; try { vw = W3.tankViewFog ? 1 : (GFX.cur().view || 1); } catch (e) { } const fd = (S.fogD || 0) * (W3.fogK || 1) / (vw * vw); return clamp((fd - 0.0007) / 0.0011, 0, 1); };
   W3.mzlAdd = (x, y, z, I) => { if (![x, y, z].every(Number.isFinite)) return; L.push({ x, y, z, I, t: performance.now() / 1000 }); if (L.length > 16) L.shift(); };
   W3.mzlU = () => { const now0 = performance.now(); if (key === now0) return out; key = now0; const now = performance.now() / 1000, fo = W3.fogAmt(); W3._fogA = fo;
@@ -40470,7 +40722,7 @@ TANK_GEAR.pz38t = Object.assign({}, TANK_GEAR.pz38t || {}, { ww2: 'pr', skinOf: 
 
 // ---------------------------------------------------------------- (1.76) the BT-42 is built new off the user's views, in Finnish grey-green
 CAMOS.fi_green = { base: [74, 92, 80], patches: [], grain: 8 };
-if (TANKS.bt42) Object.assign(TANKS.bt42, { tx: 0.35, tl: 1.75, tw: 1.56, camo: 'fi_green' });
+if (TANKS.bt42) Object.assign(TANKS.bt42, { tx: 0.35, tl: 0.85, tw: 0.78, camo: 'fi_green' });
 TANK_GEAR.bt42 = Object.assign({}, TANK_GEAR.bt42 || {}, { ww2: 'pr', skinOf: 'fi', mg: false });
 
 // ---------------------------------------------------------------- (1.76) shell hits on the ground leave a bigger, plainer mark: a ring of
@@ -40492,14 +40744,232 @@ shellScar = function (c, x, y, r, burn, R = Math.random) {
 };
 
 // ---------------------------------------------------------------- (1.77) the Panther Ausf. A is built new off the user's views
-if (TANKS.panther) Object.assign(TANKS.panther, { tx: -0.1, tl: 2.33, tw: 2.3, ownBrake: true, noBore: true });
+if (TANKS.panther) Object.assign(TANKS.panther, { tx: -0.1, tl: 1.17, tw: 1.15, ownBrake: true, noBore: true });
 TANK_GEAR.panther = Object.assign({}, TANK_GEAR.panther || {}, { ww2: 'pr', skinOf: 'pn', mg: false });
 // its round escape hatch in the turret back is where the empty cases go out: the case port is put on it
 { const p0 = W3Case.port; W3Case.port = function (d) { if (d && d.id === 'panther') return { g: 'tur', f: 'rear', a: 0.15, b: 0.42, w: 0.29, h: 0.29, round: true }; return p0.call(this, d); }; }
 
 // ---------------------------------------------------------------- (1.78) the Tiger I Ausf. E is built new off the user's views, in plain worn grey
 TANK_GEAR.tiger1 = Object.assign({}, TANK_GEAR.tiger1 || {}, { ww2: 'pr', skinOf: 'ti', mg: false });
-if (TANKS.tiger1) Object.assign(TANKS.tiger1, { tx: 0.1, tl: 2.6, tw: 2.06, ownBrake: true, noBore: true });
+if (TANKS.tiger1) Object.assign(TANKS.tiger1, { tx: 0.1, tl: 1.2, tw: 1.03, ownBrake: true, noBore: true });
+
+// ---------------------------------------------------------------- (1.79) where a gun's muzzle brake has its ports: measured off the model
+// when its bore is built (d._brk, metres back from the muzzle to each chamber), given by hand for models that draw their own brake,
+// and otherwise taken from the gun's style
+const MuzFX = {
+  HAND: { tiger1: [0.27, 0.11], panther: [0.2, 0.1], tiger2: [0.38, 0.16] },
+  ports(v) { const d = v && v.def; if (!d) return []; if (this.HAND[d.id]) return this.HAND[d.id]; if (d._brk) return d._brk;
+    const st = typeof GUN_STYLE !== 'undefined' ? GUN_STYLE[d.turretShape] : null; if (st && st.brake && st.brake !== 'none') return st.brake === 'double' ? [0.26, 0.1] : [0.12]; return []; },
+};
+// the main gun's flash itself lingers a little longer
+window.addEventListener('load', () => { const fa = FX.add; FX.add = function (k, x, y, o) { if (o && o.mz === undefined && (k === 'flash') && o.life && o.life < 0.1 && o.r > 1.5) o.life *= 1.6; return fa.call(this, k, x, y, o); }; });
+
+// ---------------------------------------------------------------- (1.79) mudguards and hull plates no longer cut into the tracks. Where the
+// track climbs to its sprocket or idler (or its top run rises over a raised wheel) a flat mudguard used to stay flat, and the track came out
+// through it. Every model is checked as it is built: any point of the hull (not the wheels) that sits within the track's own thickness
+// over the track is lifted just clear of the track's top, so the mudguard ends tip up and follow it.
+const FenderLift = {
+  log: {},
+  run(groups, id) {
+    const T = groups.track, H = groups.hull; if (!T || !H || T.length < 13 * 6) return 0;
+    const S = 13, sides = {};
+    for (const s of [-1, 1]) {
+      let y0 = 1e9, y1 = -1e9; const Z = new Map();
+      for (let i = 0; i < T.length; i += S) { const y = T[i + 1]; if (y * s <= 0) continue; const ay = Math.abs(y); if (ay < y0) y0 = ay; if (ay > y1) y1 = ay; const k = Math.round(T[i] / 0.05); let L = Z.get(k); if (!L) Z.set(k, L = []); L.push(T[i + 2]); }
+      if (y0 >= y1) continue;
+      const band = new Map(); for (const [k, L] of Z) { L.sort((a, b) => b - a); const o = L[0]; let inn = null; for (const z of L) if (z < o - 0.012 && z > o - 0.2) { inn = z; break; } band.set(k, [o, inn === null ? o - 0.06 : inn]); }
+      sides[s] = { y0, y1, band };
+    }
+    const at = (b, x) => { const k = Math.round(x / 0.05); let o = -1e9, inn = 1e9; for (const kk of [k - 1, k, k + 1]) { const q = b.band.get(kk); if (q) { if (q[0] > o) { o = q[0]; inn = q[1]; } } } return o > -1e8 ? [o, inn] : null; };
+    // a triangle is lifted only where part of it lies outside the track (above it, past its ends or beside it): the plates that run into
+    // the track from outside. Return rollers, hubs and anything wholly under the track are left alone.
+    let n = 0; const inBand = (i) => { const sd = H[i + 12]; if (sd >= 2.9 && sd < 10) return -1; const y = H[i + 1], b = sides[y < 0 ? -1 : 1]; if (!b) return 0; const ay = Math.abs(y); if (ay < b.y0 + 0.012 || ay > b.y1 - 0.012) return 0; const q = at(b, H[i]); if (!q) return 0; const z = H[i + 2]; if (z >= q[0] + 0.012) return 0; return z > q[1] + 0.006 ? 2 : 1; };
+    for (let t = 0; t + 3 * S <= H.length; t += 3 * S) {
+      const st = [inBand(t), inBand(t + S), inBand(t + 2 * S)]; if (st.includes(-1) || !st.includes(2) || !st.includes(0)) continue;
+      for (let k = 0; k < 3; k++) if (st[k] === 2) { const i = t + k * S, y = H[i + 1], q = at(sides[y < 0 ? -1 : 1], H[i]); H[i + 2] = q[0] + 0.025; n++; }
+    }
+    if (n) this.log[id] = n;
+    return n;
+  },
+};
+
+// ---------------------------------------------------------------- (1.79) marking an enemy, as in War Thunder. V marks the enemy nearest the
+// aim (the middle of the screen, where the pointer is) among those you can see; V again marks whichever is nearest then (the same one or
+// another). The marked tank carries its own marker over it while it is in view, and shows on the minimap while it is close. Knock it out
+// and the mark goes. Be knocked out first, and when you come back its position blinks on the minimap for a few seconds, then the mark is
+// gone and you can mark again. (V still works the laser rangefinder on tanks that have one.)
+const Mark = {
+  t: null, blinkT: 0, blinkV: null, pend: null, lastP: null, CLOSE: 260, BLINK: 4,
+  candidates() { return B.vehicles.filter(v => v.alive && !v.hidden && v.team !== B.myTeam && B.sees(v) && !(typeof vWoods === 'function' && vWoods(v))); },
+  pick(p) {
+    const W = Render.W, H = Render.H, cx = W / 2, cy = H / 2; let best = null, bd = 1e9;
+    for (const v of this.candidates()) { const q = W3.project(v.x, v.y, (v.z3 || 0) + hullHeight(v.def) * 0.7); if (!q || !q[2] || q[0] < -40 || q[0] > W + 40 || q[1] < -40 || q[1] > H + 40) continue; const dd = Math.hypot(q[0] - cx, q[1] - cy); if (dd < bd) { bd = dd; best = v; } }
+    if (!best) return false; this.t = best; this.blinkV = null; this.blinkT = 0; try { Sfx.play && Sfx.play('ui_click'); } catch (e) { } return true;
+  },
+  tick(dt) {
+    if (!B || App.state !== 'battle') { this.t = null; this.blinkV = null; this.pend = null; this.lastP = null; return; }
+    if (this.t && (!this.t.alive || !B.vehicles.includes(this.t))) this.t = null; // knocked out (by anyone): the mark is done
+    const p = B.player, alive = !!(p && p.alive);
+    if (this.lastP && this.lastP.alive === false && this.t) { this.pend = this.t; this.t = null; } // we died before getting it
+    if (alive && p !== this.lastP && this.pend) { if (this.pend.alive) { this.blinkV = this.pend; this.blinkT = this.BLINK; } this.pend = null; }
+    if (this.blinkT > 0) { this.blinkT -= dt; if (this.blinkT <= 0 || !this.blinkV || !this.blinkV.alive) { this.blinkT = 0; this.blinkV = null; } }
+    this.lastP = alive ? p : (p || this.lastP); if (this.lastP && !alive) this.lastP = { alive: false };
+  },
+  // over the marked tank: corner brackets round it and a diamond above, in amber
+  draw3D(c) {
+    const v = this.t; if (!v || !v.alive || !B.sees(v)) return; const z0 = v.z3 || 0, h = hullHeight(v.def) + turretHeight(v.def);
+    const a = W3.project(v.x, v.y, z0 + h * 0.5), top = W3.project(v.x, v.y, z0 + h + 2.6); if (!a || !a[2]) return;
+    const r = clamp(v.def.L * 0.55 * Render.H / (a[3] * 1.2), 10, 140), pulse = 0.75 + 0.25 * Math.sin(B.time * 6), col = `rgba(255,190,60,${pulse})`;
+    c.save(); c.strokeStyle = col; c.lineWidth = 2; c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 3; const k = r * 0.35, x = a[0], y = a[1];
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { c.beginPath(); c.moveTo(x + sx * r, y + sy * r * 0.62 - sy * k); c.lineTo(x + sx * r, y + sy * r * 0.62); c.lineTo(x + sx * r - sx * k, y + sy * r * 0.62); c.stroke(); }
+    if (top && top[2]) { const tx = top[0], ty = top[1] - 4; c.fillStyle = col; c.beginPath(); c.moveTo(tx, ty - 9); c.lineTo(tx + 7, ty); c.lineTo(tx, ty + 9); c.lineTo(tx - 7, ty); c.closePath(); c.fill(); c.strokeStyle = 'rgba(0,0,0,0.6)'; c.lineWidth = 1; c.stroke(); }
+    c.restore();
+  },
+  // on the minimap: the marked tank while it is close, and the blink after coming back
+  drawMini(c, x, y, size) {
+    const map = B.map, s = size / Math.max(map.W, map.H), p = B.player, mark = (v, a) => { const px = x + v.x * s, py = y + v.y * s; c.save(); c.globalAlpha = a; c.strokeStyle = '#ffbe3c'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py - 7); c.lineTo(px + 7, py); c.lineTo(px, py + 7); c.lineTo(px - 7, py); c.closePath(); c.stroke(); c.fillStyle = '#ffbe3c'; c.beginPath(); c.arc(px, py, 2.2, 0, TAU); c.fill(); c.restore(); };
+    if (this.t && this.t.alive && p && p.alive && dist(p.x, p.y, this.t.x, this.t.y) < this.CLOSE) mark(this.t, 1);
+    if (this.blinkV && this.blinkT > 0 && Math.sin(this.blinkT * 9) > -0.2) mark(this.blinkV, 1);
+  },
+};
+window.addEventListener('load', () => {
+  // V: mark (and lase, if the tank has a rangefinder) — the original handler still lases
+  const pi0 = playerInput; playerInput = function (v, dt) { const r = pi0.apply(this, arguments); try { if (v === B.player && v.alive && Input.pressed && Input.pressed.KeyV && !UI.blocking) Mark.pick(v); } catch (e) { } return r; };
+  const dm = Render.drawMarkers3D; Render.drawMarkers3D = function (c) { const r = dm.apply(this, arguments); try { Mark.draw3D(c); } catch (e) { } return r; };
+  const mm = HUD.minimap; HUD.minimap = function (c, x, y, s) { const r = mm.apply(this, arguments); try { c.save(); c.beginPath(); c.rect(x - 4, y - 4, s + 8, s + 8); c.clip(); Mark.drawMini(c, x, y, s); c.restore(); } catch (e) { } return r; };
+  const bu = Battle.prototype.update; Battle.prototype.update = function (dt) { const r = bu.apply(this, arguments); try { Mark.tick(dt); } catch (e) { } return r; };
+  if (Battle.prototype.clientUpdate) { const cu = Battle.prototype.clientUpdate; Battle.prototype.clientUpdate = function (dt) { const r = cu.apply(this, arguments); try { Mark.tick(dt); } catch (e) { } return r; }; }
+  // the controls list: one short line
+  try { for (const g of (Binds.groups)) for (const k of g[1]) if (k[0] === 'KeyV') k[1] = 'Mark enemy (laser rangefinder)'; } catch (e) { }
+  // the tutorial: one step to try it
+  try { if (!TUT_STEPS.find(s => s.title === 'Mark an enemy')) { const i = TUT_STEPS.findIndex(s => s.title === 'Machine guns'), K = k => (typeof Binds !== 'undefined' && Binds.key ? Binds.key(k) : k.replace('Key', ''));
+    TUT_STEPS.splice(i >= 0 ? i + 1 : TUT_STEPS.length, 0, { part: 'Basic controls', title: 'Mark an enemy',
+      textFn: () => `Put your aim on the target and press <kbd>${K('KeyV')}</kbd> to <b>mark</b> it. A marked enemy keeps an amber marker over it, and shows on your minimap while it is close.`,
+      text: 'Aim at the target and press V to mark it.', hint: 'Press it again on another enemy to mark that one instead.',
+      setup: T => T.dummy('d1', 'pz4f2', ...D1), marker: dMark('d1', 'MARK IT'), check: T => !!(Mark.t && Mark.t === T.dummies.d1) }); } } catch (e) { console.error(e); }
+});
+
+// ---------------------------------------------------------------- (1.79) multiplayer: your own relay (TURN) server, and the update rate.
+// Most guest lag comes from the fallback: when two players' networks can't link directly, the game sends everything through free public
+// message servers, which are slow and queue up. A TURN server carries the same direct WebRTC link instead, at real speed. The old free one
+// built in here (openrelay) now needs an account, so the game can use one you set up yourself:
+//   • ?turnapi=<your Metered credentials URL>  (https://<app>.metered.live/api/v1/turn/credentials?apiKey=...), fetched at start, or
+//   • ?turn=turn:host:port&tu=<user>&tp=<password>
+// either one is remembered on that computer (it goes into this browser's storage), so it only has to be opened once with it. ?turn=off clears it.
+// Only one of the two players needs it for the link to work, but the host having it covers every guest.
+const NetTune = {
+  cfg: null,
+  hz() { try { const L = Lobby.battleLinks(); let relay = false; for (const [, l] of L) if (l && l.relay) relay = true; return relay ? 12 : 20; } catch (e) { return SNAP_HZ; } }, // direct links: 20 a second; any relay link: 12, so the slow servers don't queue
+  load() {
+    const q = new URLSearchParams(location.search); let c = null;
+    try { c = JSON.parse(localStorage.getItem('sh2_turn') || 'null'); } catch (e) { }
+    if (q.get('turn') === 'off') { c = null; try { localStorage.removeItem('sh2_turn'); } catch (e) { } }
+    else if (q.get('turnapi')) c = { api: q.get('turnapi') };
+    else if (q.get('turn')) c = { urls: q.get('turn').split(',').filter(Boolean), username: q.get('tu') || '', credential: q.get('tp') || '' };
+    if (q.get('turn') || q.get('turnapi')) try { if (c) localStorage.setItem('sh2_turn', JSON.stringify(c)); } catch (e) { }
+    this.cfg = c; if (!c) return;
+    if (c.urls) { ICE.splice(1, ICE.length - 1, { urls: c.urls, username: c.username, credential: c.credential }); }
+    else if (c.api) fetch(c.api).then(r => r.json()).then(list => { if (Array.isArray(list) && list.length) ICE.splice(1, ICE.length - 1, ...list.filter(s => s && s.urls)); this.ok = true; }).catch(e => { this.ok = false; console.warn('TURN credentials could not be fetched', e); });
+  },
+};
+try { NetTune.load(); } catch (e) { console.error(e); }
+
+// ---------------------------------------------------------------- (1.79) the Tiger II (H) is built new off the user's views, with its own brake
+TANK_GEAR.tiger2 = Object.assign({}, TANK_GEAR.tiger2 || {}, { ww2: 'pr', skinOf: 'kt', mg: true });
+if (TANKS.tiger2) Object.assign(TANKS.tiger2, { tx: 0.15, tl: 1.69, tw: 1.16, ownBrake: true, noBore: true });
+
+// =====================================================================
+//  (1.80) MULTIPLAYER, the guest's side made self-healing
+//  - a tank the guest never heard about (its "arrived" message lost on a relay, or sent while the guest was still loading) used to stay
+//    invisible for the whole battle: now the guest notices the unknown id in the host's updates and asks the host for it again
+//  - a "ghost" the host has stopped sending (killed or removed while the message got lost) is asked about too, and put away
+//  - a tank that has just appeared no longer swings its turret in from straight ahead: the placeholder update it was created with
+//    (turret at 0) is thrown away as soon as the first real one arrives
+//  - the host keeps a guest's last aim if a packet arrives without one, instead of slewing that guest's turret to 0 for a moment
+// =====================================================================
+window.addEventListener('load', () => {
+  try {
+    const ae1 = Battle.prototype.applyArrEvent;
+    Battle.prototype.applyArrEvent = function (e) {
+      const isVa = Array.isArray(e) && e[0] === 'va', had = isVa && this.vmap && this.vmap[e[1]];
+      const r = ae1.apply(this, arguments);
+      if (isVa && !had) { const v = this.vmap && this.vmap[e[1]]; if (v) v._net = true; if (v && v._snaps && v._snaps[0]) v._snaps[0].seed = true; }
+      return r;
+    };
+    const as1 = Battle.prototype.applySnap;
+    Battle.prototype.applySnap = function (m) {
+      if (!this.vmap) this.vmap = {};
+      const fresh = m && m.V && !(this.latestT !== undefined && m.T < this.latestT);
+      if (fresh) for (const a of m.V) { const v = this.vmap[a[0]]; if (v && v._snaps && v._snaps.length && v._snaps[0].seed) v._snaps = []; }
+      const r = as1.apply(this, arguments);
+      try {
+        if (fresh && this.net === 'client') {
+          const now = performance.now(), miss = [], seen = new Set();
+          for (const a of m.V) { seen.add(a[0]); if (!this.vmap[a[0]]) miss.push(a[0]); }
+          for (const v of this.vehicles) {
+            if (!v._net || !v.alive || v.hidden || v.id === undefined) continue; // only tanks the host announced
+            if (seen.has(v.id) || v._lastSnapT === undefined) v._lastSnapT = now;
+            else if (now - v._lastSnapT > 4000) { miss.push(v.id); v._lastSnapT = now; }
+          }
+          if (miss.length && now - (this._vqT || 0) > 1000) { this._vqT = now; Net.toHost({ t: 'vq', ids: miss.slice(0, 40) }); }
+        }
+      } catch (e) { }
+      return r;
+    };
+    const hm2 = Lobby.hostMsg2;
+    Lobby.hostMsg2 = function (link, m) {
+      if (m && m.t === 'vq') {
+        try {
+          if (B && B.net === 'host' && Array.isArray(m.ids)) {
+            const E = [];
+            for (const id of m.ids.slice(0, 40)) {
+              const v = B.vehicles.find(o => o.id === id);
+              if (!v) E.push(['vrm', id]);
+              else if (!v.alive) E.push(['vd', v.id, v.deathReason || 'destroyed', Math.round(v.burnT || 0), r2(v.x), r2(v.y), r3(v.ang), r3(v.turretAng || 0), 0]);
+              else if (!v.hidden) E.push(['va', v.id, v.def.id, v.team, v.name, v.human != null ? v.human : -1, r2(v.x), r2(v.y), r3(v.ang)]);
+            }
+            if (E.length) link.send({ t: 'e', E });
+          }
+        } catch (e) { console.error(e); }
+        return;
+      }
+      return hm2.apply(this, arguments);
+    };
+    const ri2 = applyRemoteInput;
+    applyRemoteInput = function (v, m, dt) { const keep = v.ctrl.aim; ri2(v, m, dt); if (m && !Number.isFinite(m.a) && Number.isFinite(keep)) v.ctrl.aim = keep; };
+  } catch (e) { console.error(e); }
+});
+
+// =====================================================================
+//  (1.80) INFANTRY: the main-menu card and the game-mode choice are in, the mode itself is not yet. Clicking either says so.
+// =====================================================================
+{
+  const _dca = drawCardArt;
+  drawCardArt = function (cv, kind) {
+    if (kind !== 'inf') return _dca.apply(this, arguments);
+    const H = Math.max(300, cv.parentElement.clientHeight), W = Math.round(H * 1.25); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    // dusk over a ruined town, smoke, tracers, three riflemen moving up
+    let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2c3646'); g.addColorStop(0.4, '#8a5f3e'); g.addColorStop(0.7, '#f0a056'); g.addColorStop(0.72, '#4a3626'); g.addColorStop(1, '#16110d'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const hz = H * 0.72; let rs = 7;
+    const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
+    c.fillStyle = '#3a2a20'; for (let x = 0; x < W;) { const w = 30 + rnd() * 70, h = 40 + rnd() * H * 0.22; c.beginPath(); c.moveTo(x, hz); c.lineTo(x, hz - h); c.lineTo(x + w * 0.3, hz - h - rnd() * 18); c.lineTo(x + w * 0.55, hz - h + 10 + rnd() * 20); c.lineTo(x + w, hz - h * (0.5 + rnd() * 0.4)); c.lineTo(x + w, hz); c.fill(); x += w + rnd() * 40; }
+    for (let i = 0; i < 4; i++) { const x = rnd() * W, y = hz - H * 0.18 - rnd() * H * 0.3, r = 30 + rnd() * 60, sg = c.createRadialGradient(x, y, 0, x, y, r); sg.addColorStop(0, 'rgba(90,80,72,.22)'); sg.addColorStop(1, 'rgba(90,80,72,0)'); c.fillStyle = sg; c.fillRect(x - r, y - r, r * 2, r * 2); }
+    c.strokeStyle = 'rgba(255,200,120,.75)'; c.lineWidth = 1.6; for (let i = 0; i < 5; i++) { const y = hz - 30 - rnd() * H * 0.25, x = rnd() * W * 0.7; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 50 + rnd() * 60, y - 6 - rnd() * 10); c.stroke(); }
+    c.fillStyle = '#0a0d10'; c.beginPath(); c.moveTo(0, hz + 6); for (let x = 0; x <= W; x += 20) c.lineTo(x, hz + 6 + Math.sin(x * 0.02) * 5 + rnd() * 4); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+    const man = (x, y, s, lean) => { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#07090b'; c.strokeStyle = '#07090b'; c.lineCap = 'round';
+      c.lineWidth = 7; c.beginPath(); c.moveTo(0, -46); c.lineTo(-12, -22); c.lineTo(-20, 0); c.moveTo(0, -46); c.lineTo(10, -24); c.lineTo(18, -2); c.stroke(); // legs
+      c.save(); c.rotate(lean); c.beginPath(); c.moveTo(-9, -46); c.lineTo(9, -46); c.lineTo(11, -80); c.lineTo(-7, -84); c.closePath(); c.fill(); // body
+      c.beginPath(); c.arc(4, -92, 7.5, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(4, -95, 11, 6, 0, Math.PI, 0); c.fill(); c.fillRect(-8, -96, 24, 2.5); // head and helmet
+      c.lineWidth = 3.2; c.beginPath(); c.moveTo(-6, -70); c.lineTo(32, -84); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(4, -76); c.lineTo(22, -74); c.stroke(); c.restore(); c.restore(); };
+    man(W * 0.3, H * 0.98, H / 240, 0.18); man(W * 0.58, H * 0.9, H / 330, 0.24); man(W * 0.8, H * 0.84, H / 460, 0.2);
+  };
+  const soon = () => { try { UI.toast('Infantry mode is coming soon: it is not playable yet', true); } catch (e) { } };
+  document.addEventListener('click', e => {
+    const t = e.target && e.target.closest ? e.target.closest('.mode[data-mode="inf"], .gm[data-k="inf"]') : null;
+    if (!t) return; e.stopPropagation(); e.preventDefault(); soon();
+  }, true);
+  window.addEventListener('load', () => { try { if (typeof MenuTour !== 'undefined' && MenuTour.KNOWN) MenuTour.KNOWN.inf = ['Infantry', 'Coming soon: fight on foot, first person, beside the tanks. Not playable yet.']; } catch (e) { } });
+}
 </script>
 </body>
 </html>
